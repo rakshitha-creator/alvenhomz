@@ -6,12 +6,14 @@
   --color-navy-800: #142a4b;
   --color-navy-700: #1d3a63;
   --color-navy-600: #2a4c7d;
+  --color-espresso-950: #1c120c;
   --color-espresso-900: #2a1c13;
   --color-espresso-700: #4a3324;
   --color-gold-300: #e6cf9f;
   --color-gold-400: #d6b779;
   --color-gold-500: #c29d57;
   --color-gold-600: #a5803c;
+  --color-gold-700: #8a6a2f;
   --color-ivory: #faf7f2;
   --color-sand: #f1eadf;
   --color-ink: #17202e;
@@ -24,12 +26,13 @@
   --shadow-card: 0 1px 2px rgb(13 31 58 / 0.04), 0 8px 24px -12px rgb(13 31 58 / 0.18);
   --shadow-lift: 0 2px 4px rgb(13 31 58 / 0.05), 0 24px 48px -20px rgb(13 31 58 / 0.35);
 
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   /* "backwards" so no stacking context lingers after the animation (keeps modals above the header) */
   --animate-fade-in: fade-in 0.3s ease-out backwards;
 
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(18px); }
+    /* Starts mostly visible so text is readable (and counted as painted) straight away. */
+    from { opacity: 0.65; transform: translateY(10px); }
     to { opacity: 1; transform: none; }
   }
   @keyframes fade-in {
@@ -50,6 +53,15 @@
   h1, h2, h3, h4 {
     @apply font-display tracking-tight text-navy-900;
   }
+  /* Justified body copy site-wide; centred blocks stay centred. */
+  p.leading-relaxed {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
+  .text-center p.leading-relaxed {
+    text-align: center;
+  }
   ::selection {
     @apply bg-gold-300 text-navy-950;
   }
@@ -62,28 +74,30 @@
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
 }
 @utility eyebrow {
-  @apply text-xs font-semibold tracking-[0.22em] text-gold-600 uppercase;
+  /* #8a6a2f on ivory/white passes WCAG AA (4.5:1); the lighter brand gold did not. */
+  @apply text-xs font-bold tracking-[0.22em] text-[#8a6a2f] uppercase;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-navy-900 text-white hover:bg-navy-700 hover:shadow-lift;
+  @apply btn bg-espresso-900 text-white hover:bg-espresso-700 hover:shadow-lift;
 }
 @utility btn-gold {
   @apply btn bg-gold-500 text-navy-950 hover:bg-gold-400 hover:shadow-lift;
 }
 @utility btn-outline {
-  @apply btn border border-navy-900/15 bg-white text-navy-900 hover:border-navy-900/40 hover:bg-ivory;
+  @apply btn border border-espresso-900/15 bg-white text-navy-900 hover:border-espresso-900/40 hover:bg-ivory;
 }
 @utility btn-ghost-light {
   @apply btn border border-white/30 text-white hover:bg-white/10;
 }
 @utility btn-whatsapp {
-  @apply btn bg-[#1faa53] text-white hover:bg-[#178f45] hover:shadow-lift;
+  @apply btn bg-espresso-900 text-white hover:bg-espresso-700 hover:shadow-lift;
 }
 @utility input {
-  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition outline-none focus:border-gold-500 focus:ring-4 focus:ring-gold-300/30;
+  /* 16px text so iPhones don't zoom in when a field is tapped. */
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 transition outline-none focus:border-gold-500 focus:ring-4 focus:ring-gold-300/30;
 }
 @utility label {
   @apply mb-1.5 block text-xs font-semibold tracking-wide text-navy-800 uppercase;
@@ -92,16 +106,16 @@
   @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-sm text-navy-800 transition hover:border-navy-700/40;
 }
 @utility chip-active {
-  @apply border-navy-900 bg-navy-900 text-white hover:border-navy-900;
+  @apply border-espresso-900 bg-espresso-900 text-white hover:border-espresso-900;
 }
 @utility card {
   @apply rounded-2xl border border-line bg-white shadow-card;
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.65;
+  transform: translateY(10px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -113,6 +127,8 @@
   .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+body[data-menu-open] .float-wa { display: none; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }

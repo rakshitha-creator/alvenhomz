@@ -30,7 +30,7 @@ export default function FloorPlans({ plans, onRequest }: { plans: FloorPlan[]; o
         <div>
           <p className="eyebrow">Floor plan</p>
           <h3 className="mt-2 text-2xl font-semibold">{plan.label}</h3>
-          <p className="mt-1 text-sm text-muted">Approx. {plan.area}</p>
+          <p className="mt-1 text-base text-muted">Approx. {plan.area}</p>
           {!plan.image && (
             <p className="mt-4 text-xs leading-relaxed text-muted">
               Indicative layout for illustration only. Request the official floor plan and brochure from our team for exact dimensions.
@@ -58,7 +58,7 @@ function PlanSketch({ bhk, label }: { bhk: number; label: string }) {
           <text x={2 + i * bedW + bedW / 2} y="52" textAnchor="middle" className="fill-navy-800 text-[12px] font-semibold">
             {i === 0 ? "Master Bed" : `Bedroom ${i + 1}`}
           </text>
-          <text x={2 + i * bedW + bedW / 2} y="70" textAnchor="middle" className="fill-muted text-[10px]">
+          <text x={2 + i * bedW + bedW / 2} y="70" textAnchor="middle" className="fill-muted text-xs">
             {i === 0 ? "+ Toilet" : ""}
           </text>
         </g>

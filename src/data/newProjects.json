@@ -1,5 +1,180 @@
 [
   {
+    "slug": "abhee-riviera-royale-kudlu-gate",
+    "name": "Abhee Riviera Royale",
+    "developer": "Abhee Ventures",
+    "developerAbout": "Abhee Ventures is a Bengaluru-based real estate developer with apartment communities, villas and plotted developments across East and South Bengaluru — including Gunjur, Sarjapur Road, Bommasandra and Electronic City.",
+    "propertyType": "apartment",
+    "status": "under-construction",
+    "possession": "February 2027 (targeted)",
+    "reraNumber": "PRM/KA/RERA/1251/310/PR/210324/006722",
+    "city": "Bengaluru",
+    "locality": "Kudlu Gate",
+    "address": "Kudlu Village, off Sarjapura Hobli, Anekal Taluk, near HSR Extension and Kudlu Gate, South-East Bengaluru",
+    "lat": 12.8896971,
+    "lng": 77.6549037,
+    "priceFrom": 12000000,
+    "configurations": [
+      {
+        "label": "2 BHK",
+        "bhk": 2,
+        "area": "1,205 – 1,300 sq.ft (SBA)"
+      },
+      {
+        "label": "3 BHK",
+        "bhk": 3,
+        "area": "1,505 – 1,875 sq.ft (SBA)"
+      }
+    ],
+    "totalUnits": 96,
+    "landArea": "1.75 Acres",
+    "towers": "Low-rise, G+4",
+    "featured": true,
+    "launchedOn": "2026-11-03",
+    "cover": "/images/brand/project-riviera.webp",
+    "images": [
+      "/images/brand/project-riviera.webp",
+      "/images/brand/riviera-elevation.webp",
+      "/images/brand/riviera-entrance.webp",
+      "/images/brand/riviera-inner-entry-1.webp",
+      "/images/brand/riviera-inner-entry-2.webp",
+      "/images/brand/riviera-sports-court.webp",
+      "/images/brand/riviera-games-room.webp",
+      "/images/brand/riviera-master-plan.webp",
+      "/images/brand/riviera-location-map.webp"
+    ],
+    "description": "A boutique, low-density community of 96 homes on 1.75 acres at Kudlu Gate, near HSR Extension. Abhee Riviera Royale offers 2 and 3 BHK homes with spacious layouts, natural light and cross-ventilation, set around landscaped gardens, a swimming pool and pedestrian-friendly pathways. It is close to Electronic City, HSR Layout and Silk Board. BBMP and RERA approved, with possession targeted for February 2027.",
+    "highlights": [
+      "Boutique community of just 96 homes on 1.75 acres",
+      "2 BHK (1,205 – 1,300 sq.ft) and 3 BHK (1,505 – 1,875 sq.ft)",
+      "BBMP and RERA approved",
+      "Possession targeted for February 2027",
+      "10 minutes to HSR Layout, Silk Board and Decathlon",
+      "12 minutes to Electronic City"
+    ],
+    "amenities": [
+      "Swimming Pool (Kids + Adults)",
+      "Indoor Gym + Yoga Lawn",
+      "Meditation Deck",
+      "Reflexology Pathway",
+      "Sports Court + Dribble Court",
+      "Walking Track",
+      "Amphitheatre",
+      "Multipurpose Hall",
+      "Indoor Games Room",
+      "Co-working Lounge",
+      "Stage & Dance Platform",
+      "Visitor Parking + EV Charging",
+      "Children's Play Areas (2 Zones)",
+      "Kids Sandpit",
+      "Toddlers Play Arena",
+      "Elders' Garden",
+      "Floral & Herbal Garden",
+      "Cascade Waterfall"
+    ],
+    "floorPlans": [
+      {
+        "label": "2 BHK",
+        "bhk": 2,
+        "area": "1,205 – 1,300 sq.ft (SBA)",
+        "image": "/images/brand/riviera-plan-2bhk-1205.webp"
+      },
+      {
+        "label": "3 BHK · 1,505 – 1,550",
+        "bhk": 3,
+        "area": "1,505 – 1,550 sq.ft (SBA)",
+        "image": "/images/brand/riviera-plan-3bhk-1505.webp"
+      },
+      {
+        "label": "3 BHK · 1,565 – 1,720",
+        "bhk": 3,
+        "area": "1,565 – 1,720 sq.ft (SBA)",
+        "image": "/images/brand/riviera-plan-3bhk-1565.webp"
+      },
+      {
+        "label": "3 BHK · 1,770",
+        "bhk": 3,
+        "area": "1,770 sq.ft (SBA)",
+        "image": "/images/brand/riviera-plan-3bhk-1770.webp"
+      },
+      {
+        "label": "3 BHK · 1,875",
+        "bhk": 3,
+        "area": "1,875 sq.ft (SBA)",
+        "image": "/images/brand/riviera-plan-3bhk-1875.webp"
+      }
+    ],
+    "nearby": [
+      {
+        "name": "Raksha Multi Speciality Hospital",
+        "distance": "2 min",
+        "category": "hospital"
+      },
+      {
+        "name": "Narayana Olympiad School",
+        "distance": "5 min",
+        "category": "school"
+      },
+      {
+        "name": "Samsidh International School",
+        "distance": "5 min",
+        "category": "school"
+      },
+      {
+        "name": "Ozone Manay Technology Park",
+        "distance": "7 min",
+        "category": "office"
+      },
+      {
+        "name": "HSR Layout",
+        "distance": "10 min",
+        "category": "transit"
+      },
+      {
+        "name": "Silk Board Junction",
+        "distance": "10 min",
+        "category": "transit"
+      },
+      {
+        "name": "Decathlon",
+        "distance": "10 min",
+        "category": "shopping"
+      },
+      {
+        "name": "Electronic City",
+        "distance": "12 min",
+        "category": "office"
+      },
+      {
+        "name": "Manipal Hospital",
+        "distance": "12 min",
+        "category": "hospital"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the price of a 2 BHK or 3 BHK at Abhee Riviera Royale?",
+        "answer": "Abhee Ventures lists 2 BHK apartments from approximately ₹1.20 crore, checked on 25 November 2026. For a 3 BHK, request the current cost sheet for the layout, floor and facing you prefer. Ask for the total payable as well as the base price so you can compare units on the same basis."
+      },
+      {
+        "question": "Is Abhee Riviera Royale in HSR Layout or near Kudlu Gate?",
+        "answer": "Abhee Riviera Royale is in Kudlu Village, near Kudlu Gate and HSR Extension, Bengaluru. If you’re searching for a home near HSR Layout, use the project entrance as your map destination. That gives you a more meaningful commute comparison than using the centre of HSR Layout as the pin."
+      },
+      {
+        "question": "What are the 2 BHK and 3 BHK floor-plan sizes at Abhee Riviera Royale?",
+        "answer": "The developer’s gallery shows a 1,300 sq. ft. 2 BHK and 1,550, 1,720, 1,770 and 1,875 sq. ft. 3 BHK plans. The drawings label these as super built-up area. For the apartment you shortlist, request the corresponding carpet area and check whether that layout has two or three bathrooms."
+      },
+      {
+        "question": "Where can I download the official Abhee Riviera Royale brochure PDF?",
+        "answer": "You can download the brochure directly from this page using the Download Brochure button. Use it to review the project and shortlist a configuration, then request a dated availability sheet to see which units can currently be booked."
+      },
+      {
+        "question": "What is the possession date and RERA number for Abhee Riviera Royale?",
+        "answer": "Abhee Ventures lists February 2027 as the target possession month and PRM/KA/RERA/1251/310/PR/210324/006722 as the Karnataka RERA registration number. Before planning your move or booking interior work, confirm the handover schedule for your apartment in writing."
+      }
+    ]
+  },
+  {
     "slug": "abhee-codename-new-dimension-gunjur",
     "name": "Abhee Codename New Dimension",
     "developer": "Abhee Ventures",
@@ -9,10 +184,10 @@
     "possession": "Dec 2033",
     "reraNumber": "PRM/KA/RERA/1251/308/PR/250826/008887",
     "city": "Bengaluru",
-    "locality": "Gunjur",
-    "address": "Gunjur, Whitefield–Sarjapur Main Road, East Bengaluru",
-    "lat": 12.9205,
-    "lng": 77.7368,
+    "locality": "Whitefield–Sarjapur Main Road",
+    "address": "Whitefield–Sarjapur Main Road, East Bengaluru",
+    "lat": 12.897113,
+    "lng": 77.7500831,
     "priceFrom": 11900000,
     "configurations": [
       {
@@ -47,13 +222,17 @@
     "featured": true,
     "launchedOn": "2026-10-26",
     "images": [
-      "/images/brand/project-codename.webp",
-      "glass-towers",
-      "clubhouse-pool",
-      "living-double-height",
-      "kitchen-island",
-      "bedroom-luxe",
-      "patio-lounge"
+      "/images/brand/codename-1.webp",
+      "/images/brand/codename-2.webp",
+      "/images/brand/codename-3.webp",
+      "/images/brand/codename-4.webp",
+      "/images/brand/codename-5.webp",
+      "/images/brand/codename-6.webp",
+      "/images/brand/codename-7.webp",
+      "/images/brand/codename-8.webp",
+      "/images/brand/codename-master-plan.webp",
+      "/images/brand/codename-location-map.webp",
+      "https://firebasestorage.googleapis.com/v0/b/alven-51419.firebasestorage.app/o/listings%2Fprojects%2Fabhee-codename-new-dimension-gunjur%2F39254905-662f-4447-b8d1-0bc6b394dadc-exec-5e374a92-8fd6-4a4c-9fd3-607791d03a39.png?alt=media&token=3bbe351c-1a07-465d-a795-15efc1d5a2a3"
     ],
     "description": "A 45-acre township planned on the Whitefield–Sarjapur corridor, directly behind Abhee Celestial City. Around 3,000 homes across 14 high-rise towers are being developed in phases, with close to 85% of the land kept as open space. Its centrepiece is a 3-acre private golf course, alongside four clubhouses and a dedicated wellness club. Expressions of interest are open; Phase I is RERA registered.",
     "highlights": [
@@ -82,7 +261,38 @@
       "Creche",
       "Amphitheatre"
     ],
-    "floorPlans": [],
+    "floorPlans": [
+      {
+        "label": "2 BHK",
+        "bhk": 2,
+        "area": "Plan from the developer — sizes on request",
+        "image": "/images/brand/codename-plan-2bhk.webp"
+      },
+      {
+        "label": "2.5 BHK",
+        "bhk": 2,
+        "area": "Plan from the developer — sizes on request",
+        "image": "/images/brand/codename-plan-2-5bhk.webp"
+      },
+      {
+        "label": "3 BHK",
+        "bhk": 3,
+        "area": "Plan from the developer — sizes on request",
+        "image": "/images/brand/codename-plan-3bhk.webp"
+      },
+      {
+        "label": "3.5 BHK",
+        "bhk": 3,
+        "area": "Plan from the developer — sizes on request",
+        "image": "/images/brand/codename-plan-3-5bhk.webp"
+      },
+      {
+        "label": "4.5 BHK",
+        "bhk": 4,
+        "area": "Plan from the developer — sizes on request",
+        "image": "/images/brand/codename-plan-4-5bhk.webp"
+      }
+    ],
     "nearby": [
       {
         "name": "Greenwood High School",
@@ -115,8 +325,12 @@
         "category": "transit"
       }
     ],
-    "representativeImages": true,
-    "cover": "/images/brand/project-codename.webp"
+    "representativeImages": false,
+    "cover": "/images/brand/codename-1.webp",
+    "fieldsUpdatedAt": {
+      "locality": "2026-11-26T00:00:00.000Z",
+      "address": "2026-11-26T00:00:00.000Z"
+    }
   },
   {
     "slug": "abhee-celestial-city-gunjur",
@@ -128,10 +342,10 @@
     "possession": "To be confirmed",
     "reraNumber": "PRM/KA/RERA/1251/308/PR/071123/006380",
     "city": "Bengaluru",
-    "locality": "Gunjur",
+    "locality": "Whitefield–Sarjapur Main Road",
     "address": "Chikkavaderapura, Varthur–Sarjapur Road, near Dommasandra Circle (behind Greenwood High School), East Bengaluru",
-    "lat": 12.9168,
-    "lng": 77.7352,
+    "lat": 12.8987785,
+    "lng": 77.7488578,
     "priceFrom": 15500000,
     "configurations": [
       {
@@ -156,14 +370,18 @@
     "featured": true,
     "launchedOn": "2026-10-26",
     "images": [
-      "/images/brand/project-celestial.webp",
-      "tower-balconies",
-      "living-white",
-      "kitchen-white",
-      "bedroom-modern",
-      "clubhouse-pool"
+      "/images/brand/celestial-1.webp",
+      "/images/brand/celestial-2.webp",
+      "/images/brand/celestial-3.webp",
+      "/images/brand/celestial-4.webp",
+      "/images/brand/celestial-5.webp",
+      "/images/brand/celestial-6.webp",
+      "/images/brand/celestial-7.webp",
+      "/images/brand/celestial-8.webp",
+      "/images/brand/celestial-master-plan.webp",
+      "/images/brand/celestial-location-map.webp"
     ],
-    "description": "Three high-rise towers on five acres in Gunjur, with 397 vastu-compliant 2, 2.5 and 3 BHK homes and about 73% of the site left open. The clubhouse includes a heated pool, squash and badminton courts, a spa and a café, and leading international schools are a few minutes away. BDA and RERA approved.",
+    "description": "Three high-rise towers on five acres on Whitefield–Sarjapur Main Road, with 397 vastu-compliant 2, 2.5 and 3 BHK homes and about 73% of the site left open. The clubhouse includes a heated pool, squash and badminton courts, a spa and a café, and leading international schools are a few minutes away. BDA and RERA approved.",
     "highlights": [
       "397 homes in three B2+G+26 towers",
       "About 73% open space on a 5-acre site",
@@ -192,19 +410,34 @@
     ],
     "floorPlans": [
       {
-        "label": "2 BHK",
+        "label": "2 BHK · 1,345",
         "bhk": 2,
-        "area": "1,345 sq.ft"
+        "area": "1,345 sq.ft SBUA",
+        "image": "/images/brand/celestial-plan-2bhk-1345.webp"
       },
       {
-        "label": "2.5 BHK",
+        "label": "2.5 BHK · 1,680",
         "bhk": 3,
-        "area": "1,680 sq.ft"
+        "area": "1,680 sq.ft SBUA · 3 BHK + 2T",
+        "image": "/images/brand/celestial-plan-2-5bhk-1680.webp"
       },
       {
-        "label": "3 BHK",
+        "label": "2.5 BHK · 1,685",
         "bhk": 3,
-        "area": "1,950 sq.ft"
+        "area": "1,685 sq.ft SBUA · 3 BHK + 2T",
+        "image": "/images/brand/celestial-plan-2-5bhk-1685.webp"
+      },
+      {
+        "label": "3 BHK · 1,950",
+        "bhk": 3,
+        "area": "1,950 sq.ft SBUA",
+        "image": "/images/brand/celestial-plan-3bhk-1950.webp"
+      },
+      {
+        "label": "3 BHK · 1,990",
+        "bhk": 3,
+        "area": "1,990 sq.ft SBUA",
+        "image": "/images/brand/celestial-plan-3bhk-1990.webp"
       }
     ],
     "nearby": [
@@ -239,8 +472,12 @@
         "category": "shopping"
       }
     ],
-    "representativeImages": true,
-    "cover": "/images/brand/project-celestial.webp"
+    "representativeImages": false,
+    "cover": "/images/brand/celestial-1.webp",
+    "fieldsUpdatedAt": {
+      "locality": "2026-11-26T00:00:00.000Z",
+      "description": "2026-11-26T00:00:00.000Z"
+    }
   },
   {
     "slug": "abhee-aaria-gunjur-lake",
@@ -254,8 +491,8 @@
     "city": "Bengaluru",
     "locality": "Gunjur",
     "address": "Gunjur–Dommasandra Main Road, opposite Gunjur Lake, Sarjapur–Whitefield Road, East Bengaluru",
-    "lat": 12.9318,
-    "lng": 77.7392,
+    "lat": 12.9152508,
+    "lng": 77.7363184,
     "priceFrom": 19000000,
     "configurations": [
       {
@@ -291,50 +528,133 @@
     "featured": true,
     "launchedOn": "2026-10-26",
     "images": [
-      "/images/brand/project-aaria.webp",
-      "villa-lap-pool",
-      "living-gallery",
-      "kitchen-modular",
-      "bedroom-boho",
-      "patio-lounge"
+      "/images/brand/aaria-1.webp",
+      "/images/brand/aaria-2.webp",
+      "/images/brand/aaria-3.webp",
+      "/images/brand/aaria-4.webp",
+      "/images/brand/aaria-5.webp",
+      "/images/brand/aaria-6.webp",
+      "/images/brand/aaria-7.webp",
+      "/images/brand/aaria-8.webp",
+      "/images/brand/aaria-9.webp",
+      "/images/brand/aaria-10.webp",
+      "/images/brand/aaria-11.webp",
+      "/images/brand/aaria-12.webp",
+      "/images/brand/aaria-master-plan.webp",
+      "/images/brand/aaria-location-map.webp"
     ],
-    "description": "A lake-facing community opposite Gunjur Lake, with 1,017 homes across five towers on 12 acres. Nearly 85% of the land is open space, including a 2-acre forest zone, and two clubhouses of about 60,000 sq.ft offer 60+ amenities — from an infinity pool and mini theatre to a business centre and work-from-home stations.",
+    "description": "A lake-facing community opposite Gunjur Lake on the Sarjapur–Whitefield corridor, with 1,017 homes across five towers of up to G+32 floors on 12 acres. Nearly 85% of the land is open space, including a dedicated 2-acre forest zone, landscaped greens, a seasonal stream, lotus pond and hammock garden. Two clubhouses of about 60,000 sq.ft offer 60+ amenities — heated, terrace and infinity pools, a spa, mini theatre, business centre, work-from-home stations, squash, badminton and pickleball. Leading schools such as Greenwood High, Inventure Academy, Oakridge and TISB are a few minutes away, and the planned Peripheral Ring Road and Yelahanka–Sarjapur Metro are close by.",
     "highlights": [
-      "Opposite Gunjur Lake, with a 2-acre forest zone",
-      "Nearly 85% open space on 12 acres",
+      "Opposite Gunjur Lake, with a dedicated 2-acre forest zone",
+      "Nearly 85% open space across 12 acres",
+      "1,017 homes in 5 towers rising up to G+32",
       "Two clubhouses of about 60,000 sq.ft with 60+ amenities",
-      "Infinity pool, heated pool, mini theatre and business centre",
-      "Around 500 m from the planned Peripheral Ring Road",
-      "1 BHK to 4.5 BHK homes from approx. 709 to 2,500 sq.ft"
+      "Infinity, terrace and heated pools, spa, mini theatre and business centre",
+      "About 500 m to the planned Peripheral Ring Road and 1.5 km to the upcoming Yelahanka–Sarjapur Metro",
+      "Around 3 km from the upcoming SWIFT City"
     ],
     "amenities": [
-      "Swimming Pool",
+      "Infinity Swimming Pool",
+      "Heated Pool",
+      "Terrace Pool",
       "Clubhouse",
-      "Gymnasium",
-      "Spa",
+      "Gym",
+      "Outdoor Gym",
+      "Yoga / Meditation",
+      "Spa / Salon",
+      "Mini Theatre",
+      "Business Center",
+      "Library",
+      "Indoor Games Room",
+      "Video / Board Games",
       "Squash Court",
       "Badminton Court",
-      "Yoga Deck",
-      "Mini Theatre",
-      "Co-working Lounge",
-      "Indoor Games",
-      "Cafeteria",
+      "Pickle Ball",
+      "Muga Court",
+      "Cricket Practice Net",
+      "Boxing Bay",
+      "Mini Golf",
+      "Skating Track",
+      "Walking / Jogging Track",
+      "Toddlers' Play Area",
+      "Miniature Fort",
+      "Lawn Maze",
       "Creche",
-      "Children's Play Area",
-      "Jogging Track",
-      "Pet Park",
-      "Skating Rink"
+      "Pet Park Pavilion",
+      "Butterfly / Aroma Garden",
+      "Hammock Garden",
+      "Vintage Garden",
+      "Lotus Pond",
+      "Seasonal Stream",
+      "Feature Waterbody",
+      "Mist Oasis",
+      "Event Lawn",
+      "Multi-purpose Hall",
+      "Guest Rooms",
+      "Cafeteria",
+      "Coffee Bar Lounge",
+      "Supermarket",
+      "Convenience Store",
+      "Clinic",
+      "Pharmacy",
+      "ATM",
+      "Cycle Parking Zone",
+      "Bus Bay"
     ],
     "floorPlans": [
       {
-        "label": "2 BHK",
+        "label": "2 BHK · 1,330 (East)",
         "bhk": 2,
-        "area": "1,320 sq.ft"
+        "area": "1,330 sq.ft (SBUA) · 2 BHK + 2T",
+        "image": "/images/brand/aaria-plan-2bhk-east-1330.webp"
       },
       {
-        "label": "3 BHK",
+        "label": "2 BHK · 1,320 (West)",
+        "bhk": 2,
+        "area": "1,320 sq.ft (SBUA) · 2 BHK + 2T",
+        "image": "/images/brand/aaria-plan-2bhk-west-1320.webp"
+      },
+      {
+        "label": "3 BHK · 1,765 (East)",
         "bhk": 3,
-        "area": "1,670 sq.ft"
+        "area": "1,765 sq.ft (SBUA) · 3 BHK + 3T",
+        "image": "/images/brand/aaria-plan-3bhk-east-1765.webp"
+      },
+      {
+        "label": "3 BHK · 1,765 (West)",
+        "bhk": 3,
+        "area": "1,765 sq.ft (SBUA) · 3 BHK + 3T",
+        "image": "/images/brand/aaria-plan-3bhk-west-1765.webp"
+      },
+      {
+        "label": "3 BHK · 1,760",
+        "bhk": 3,
+        "area": "1,760 sq.ft (SBUA) · 3 BHK + 3T",
+        "image": "/images/brand/aaria-plan-3bhk-north-1760.webp"
+      },
+      {
+        "label": "3 BHK · 1,700",
+        "bhk": 3,
+        "area": "1,700 sq.ft (SBUA) · 3 BHK + 3T",
+        "image": "/images/brand/aaria-plan-3bhk-north-1700.webp"
+      },
+      {
+        "label": "3 BHK · 1,690",
+        "bhk": 3,
+        "area": "1,690 sq.ft (SBUA) · 3 BHK + 3T",
+        "image": "/images/brand/aaria-plan-3bhk-north-1690.webp"
+      },
+      {
+        "label": "3 BHK · 1,675",
+        "bhk": 3,
+        "area": "1,675 sq.ft (SBUA) · 3 BHK + 3T",
+        "image": "/images/brand/aaria-plan-3bhk-east-1675.webp"
+      },
+      {
+        "label": "3 BHK · 1,670",
+        "bhk": 3,
+        "area": "1,670 sq.ft (SBUA) · 3 BHK + 3T",
+        "image": "/images/brand/aaria-plan-3bhk-east-1670.webp"
       }
     ],
     "nearby": [
@@ -344,14 +664,34 @@
         "category": "school"
       },
       {
-        "name": "Swastik Hospital",
-        "distance": "9 min",
-        "category": "hospital"
+        "name": "Global Indian International School",
+        "distance": "5 min",
+        "category": "school"
       },
       {
-        "name": "Wipro SEZ",
-        "distance": "11 min",
-        "category": "office"
+        "name": "Inventure Academy",
+        "distance": "7 min",
+        "category": "school"
+      },
+      {
+        "name": "The International School Bangalore (TISB)",
+        "distance": "7 min",
+        "category": "school"
+      },
+      {
+        "name": "Oakridge International School",
+        "distance": "8 min",
+        "category": "school"
+      },
+      {
+        "name": "Peripheral Ring Road (planned)",
+        "distance": "500 m",
+        "category": "transit"
+      },
+      {
+        "name": "Yelahanka–Sarjapur Metro (upcoming)",
+        "distance": "1.5 km",
+        "category": "transit"
       },
       {
         "name": "Carmelaram Railway Station",
@@ -359,18 +699,28 @@
         "category": "transit"
       },
       {
-        "name": "Decathlon",
-        "distance": "10 min",
+        "name": "Manipal Hospital Whitefield",
+        "distance": "Nearby",
+        "category": "hospital"
+      },
+      {
+        "name": "Forum Neighbourhood Mall",
+        "distance": "Nearby",
         "category": "shopping"
       },
       {
-        "name": "Whitefield",
-        "distance": "20 min",
-        "category": "transit"
+        "name": "Decathlon Sarjapur",
+        "distance": "Nearby",
+        "category": "shopping"
+      },
+      {
+        "name": "Wipro SEZ",
+        "distance": "11 min",
+        "category": "office"
       }
     ],
-    "representativeImages": true,
-    "cover": "/images/brand/project-aaria.webp"
+    "cover": "/images/brand/aaria-1.webp",
+    "representativeImages": false
   },
   {
     "slug": "abhee-serenity-springs-bommasandra",
@@ -384,10 +734,15 @@
     "city": "Bengaluru",
     "locality": "Bommasandra",
     "address": "Hennagara Main Road, Bommasandra, near Electronic City, South Bengaluru",
-    "lat": 12.8045,
-    "lng": 77.7005,
+    "lat": 12.7983979,
+    "lng": 77.6857453,
     "priceFrom": 11200000,
     "configurations": [
+      {
+        "label": "2 BHK (2 bed, 2 bath)",
+        "bhk": 2,
+        "area": "1,050 – 1,200 sq.ft (SBUA)"
+      },
       {
         "label": "2.5 BHK (3 bed, 2 bath)",
         "bhk": 2,
@@ -406,11 +761,15 @@
     "featured": false,
     "launchedOn": "2026-10-26",
     "images": [
-      "/images/brand/project-serenity.webp",
-      "apartment-brick",
-      "living-plants",
-      "kitchen-white",
-      "bedroom-bright"
+      "/images/brand/serenity-1.webp",
+      "/images/brand/serenity-2.webp",
+      "/images/brand/serenity-3.webp",
+      "/images/brand/serenity-4.webp",
+      "/images/brand/serenity-5.webp",
+      "/images/brand/serenity-6.webp",
+      "/images/brand/serenity-7.webp",
+      "/images/brand/serenity-master-plan.webp",
+      "/images/brand/serenity-metro-map.webp"
     ],
     "description": "A low-rise community of 288 homes in two B+G+7 towers on 4.5 acres in Bommasandra. Layouts are three-side open with no common walls, and about 70% of the site is open space. Narayana Health City is about six minutes away, with Electronic City and Bommasandra Metro around fifteen.",
     "highlights": [
@@ -440,14 +799,64 @@
     ],
     "floorPlans": [
       {
-        "label": "2.5 BHK",
-        "bhk": 3,
-        "area": "1,375 sq.ft"
+        "label": "2 BHK · 1,050",
+        "bhk": 2,
+        "area": "1,050 sq.ft SBUA · 2 BHK + 2T (Comfort)",
+        "image": "/images/brand/serenity-plan-2bhk-2t-confort1050.webp"
       },
       {
-        "label": "3 BHK",
+        "label": "2 BHK · 1,185",
+        "bhk": 2,
+        "area": "1,185 sq.ft SBUA · 2 BHK + 2T (Comfort)",
+        "image": "/images/brand/serenity-plan-2bhk-2t-comfort1185.webp"
+      },
+      {
+        "label": "2 BHK · 1,200",
+        "bhk": 2,
+        "area": "1,200 sq.ft SBUA · 2 BHK + 2T (Comfort)",
+        "image": "/images/brand/serenity-plan-2bhk-2t-comfort1200.webp"
+      },
+      {
+        "label": "3 BHK + 2T · 1,375",
         "bhk": 3,
-        "area": "1,595 sq.ft"
+        "area": "1,375 sq.ft SBUA · Luxury",
+        "image": "/images/brand/serenity-plan-3bhk-2t-luxury1375.webp"
+      },
+      {
+        "label": "3 BHK + 2T · 1,425",
+        "bhk": 3,
+        "area": "1,425 sq.ft SBUA · Luxury",
+        "image": "/images/brand/serenity-plan-3bhk-2t-luxury1425.webp"
+      },
+      {
+        "label": "3 BHK + 2T · 1,440",
+        "bhk": 3,
+        "area": "1,440 sq.ft SBUA · Luxury",
+        "image": "/images/brand/serenity-plan-3bhk-2t-luxury1440.webp"
+      },
+      {
+        "label": "3 BHK + 2T · 1,470",
+        "bhk": 3,
+        "area": "1,470 sq.ft SBUA · Luxury",
+        "image": "/images/brand/serenity-plan-3bhk-2t-luxury1470.webp"
+      },
+      {
+        "label": "3 BHK + 3T · 1,595",
+        "bhk": 3,
+        "area": "1,595 sq.ft SBUA · Royale",
+        "image": "/images/brand/serenity-plan-3bhk-3t-royale-1595.webp"
+      },
+      {
+        "label": "3 BHK + 3T · 1,655",
+        "bhk": 3,
+        "area": "1,655 sq.ft SBUA · Royale",
+        "image": "/images/brand/serenity-plan-3bhk-3t-royale-1655.webp"
+      },
+      {
+        "label": "3 BHK + 3T · 1,675",
+        "bhk": 3,
+        "area": "1,675 sq.ft SBUA · Royale",
+        "image": "/images/brand/serenity-plan-3bhk-3t-royale-1675.webp"
       }
     ],
     "nearby": [
@@ -482,8 +891,8 @@
         "category": "office"
       }
     ],
-    "representativeImages": true,
-    "cover": "/images/brand/project-serenity.webp"
+    "representativeImages": false,
+    "cover": "/images/brand/serenity-1.webp"
   },
   {
     "slug": "abhee-silicon-shine-sarjapur-road",
@@ -492,15 +901,20 @@
     "developerAbout": "Abhee Ventures is a Bengaluru-based real estate developer with apartment communities, villas and plotted developments across East and South Bengaluru — including Gunjur, Sarjapur Road, Bommasandra and Electronic City.",
     "propertyType": "apartment",
     "status": "under-construction",
-    "possession": "Aug 2026",
+    "possession": "Aug 2026 (nearing completion)",
     "reraNumber": "TOR/PRM/KA/RERA/1251/446/PR/230914/004587",
     "city": "Bengaluru",
     "locality": "Sarjapur Road",
     "address": "Mullur, off Sarjapur Road, opposite Wipro SEZ, Bengaluru",
-    "lat": 12.9008,
-    "lng": 77.7012,
+    "lat": 12.9022715,
+    "lng": 77.7190619,
     "priceFrom": 15900000,
     "configurations": [
+      {
+        "label": "2 BHK",
+        "bhk": 2,
+        "area": "1,330 sq.ft (SBUA) · Sold out"
+      },
       {
         "label": "2.5 BHK",
         "bhk": 2,
@@ -519,44 +933,73 @@
     "featured": true,
     "launchedOn": "2026-10-26",
     "images": [
-      "/images/brand/project-silicon.webp",
-      "apartment-block",
-      "living-accent",
-      "kitchen-marble",
-      "bedroom-white",
-      "dining-living"
+      "/images/brand/silicon-1.webp",
+      "/images/brand/silicon-2.webp",
+      "/images/brand/silicon-3.webp",
+      "/images/brand/silicon-4.webp",
+      "/images/brand/silicon-5.webp",
+      "/images/brand/silicon-6.webp",
+      "/images/brand/silicon-7.webp",
+      "/images/brand/silicon-8.webp",
+      "/images/brand/silicon-9.webp",
+      "/images/brand/silicon-master-plan.webp",
+      "/images/brand/silicon-metro-map.webp"
     ],
-    "description": "A low-rise community of 462 homes in three B+G+4 blocks on 6.75 acres, directly opposite Wipro SEZ off Sarjapur Road. Every home is planned with no common walls, and amenities include a pool, indoor and outdoor gyms, a skating rink and an outdoor workstation and library. Nearing completion, with possession targeted for August 2026. BDA and RERA approved.",
+    "description": "A premium community of 462 homes on 6.75 acres, directly opposite Wipro SEZ off Sarjapur Road. Low-rise B+G+4 blocks with no common walls are planned for natural light, ventilation and space efficiency, set around landscaped gardens, courtyards and pedestrian-friendly pathways. Amenities include adult and toddler pools, indoor and outdoor gyms, a cricket practice pitch, skating rink, outdoor workstations and library, a trampoline park, a cascade waterfall and a kids' day-care centre. RGA Tech Park, RMZ Ecospace, Embassy TechVillage and leading schools such as DPS East, Oakridge, Greenwood High and Inventure Academy are close by. BDA and RERA approved, and nearing completion.",
     "highlights": [
-      "Directly opposite Wipro SEZ — about 4 minutes away",
-      "Low-rise B+G+4 blocks with no common walls",
+      "Directly opposite Wipro SEZ, off Sarjapur Road",
+      "462 homes on 6.75 acres in low-rise B+G+4 blocks",
+      "No common walls between homes",
+      "2.5 and 3 BHK available (2 BHK sold out)",
       "Nearing completion — possession targeted Aug 2026",
       "BDA and RERA approved",
-      "2 minutes to National Public School; 7 minutes to RGA Tech Park"
+      "2 minutes to National Public School"
     ],
     "amenities": [
-      "Swimming Pool",
-      "Gymnasium",
-      "Jogging Track",
-      "Senior Citizen Zone",
+      "Adult & Toddler Pool",
+      "Indoor & Outdoor Gym",
+      "Jogging & Cycling Track",
+      "Elders' Zone with Reflexology Pathway",
+      "Multipurpose Court",
+      "Cricket Practice Pitch",
       "Skating Rink",
+      "Informal Amphitheatre",
       "Indoor Games",
-      "Amphitheatre",
-      "Co-working Lounge",
-      "Children's Play Area",
-      "Creche",
-      "Landscaped Gardens"
+      "Party & Yoga Lawn",
+      "Outdoor Workstation & Library",
+      "Giant Chess Courtyard",
+      "Seating Gallery",
+      "Wooden Deck with Shaded Lounge",
+      "Sculpture Garden",
+      "Children's Play Trampoline",
+      "Children's Play on Lawns",
+      "Children's Play Sand Pit",
+      "Climbing Wall",
+      "Kids Day Care Centre",
+      "Floral Garden",
+      "Vegetable & Herbal Garden",
+      "Cascade Waterfall",
+      "Water Fountain Park",
+      "Clubhouse"
     ],
     "floorPlans": [
       {
-        "label": "2.5 BHK",
-        "bhk": 3,
-        "area": "1,540 sq.ft"
+        "label": "2 BHK · 1,330",
+        "bhk": 2,
+        "area": "1,330 sq.ft SBA · 854 sq.ft carpet · West facing (sold out)",
+        "image": "/images/brand/silicon-plan-2bhk-1330.webp"
       },
       {
-        "label": "3 BHK",
+        "label": "2.5 BHK · 1,540",
         "bhk": 3,
-        "area": "1,765 sq.ft"
+        "area": "1,540 sq.ft SBA · 960 sq.ft carpet · North facing",
+        "image": "/images/brand/silicon-plan-2-5bhk-1540.webp"
+      },
+      {
+        "label": "3 BHK · 1,765",
+        "bhk": 3,
+        "area": "1,765 sq.ft SBA · 1,087 sq.ft carpet · East facing",
+        "image": "/images/brand/silicon-plan-3bhk-1765.webp"
       }
     ],
     "nearby": [
@@ -566,19 +1009,29 @@
         "category": "school"
       },
       {
-        "name": "Snehadaan Hospital",
-        "distance": "3 min",
-        "category": "hospital"
+        "name": "Baldwin High School",
+        "distance": "5 min",
+        "category": "school"
+      },
+      {
+        "name": "St. Patrick's Academy",
+        "distance": "5 min",
+        "category": "school"
+      },
+      {
+        "name": "Carmel Convent School",
+        "distance": "9 min",
+        "category": "school"
+      },
+      {
+        "name": "Delhi Public School",
+        "distance": "14 min",
+        "category": "school"
       },
       {
         "name": "Wipro SEZ",
-        "distance": "4 min",
+        "distance": "Opposite",
         "category": "office"
-      },
-      {
-        "name": "D Mart & Decathlon",
-        "distance": "6 min",
-        "category": "shopping"
       },
       {
         "name": "RGA Tech Park",
@@ -586,13 +1039,23 @@
         "category": "office"
       },
       {
+        "name": "Snehadaan Hospital",
+        "distance": "3 min",
+        "category": "hospital"
+      },
+      {
+        "name": "D Mart & Decathlon",
+        "distance": "6 min",
+        "category": "shopping"
+      },
+      {
         "name": "Outer Ring Road",
         "distance": "22 min",
         "category": "transit"
       }
     ],
-    "representativeImages": true,
-    "cover": "/images/brand/project-silicon.webp"
+    "representativeImages": false,
+    "cover": "/images/brand/silicon-1.webp"
   },
   {
     "slug": "abhee-tranquila-sarjapur-attibele-road",
@@ -605,9 +1068,9 @@
     "reraNumber": "PRM/KA/RERA/1251/310/PR/020725/007891",
     "city": "Bengaluru",
     "locality": "Sarjapur–Attibele Road",
-    "address": "Sarjapur–Attibele Road, South-East Bengaluru",
-    "lat": 12.8165,
-    "lng": 77.7395,
+    "address": "Sarjapur–Attibele Road, beside the upcoming SWIFT City, South-East Bengaluru",
+    "lat": 12.8036048,
+    "lng": 77.7747529,
     "priceFrom": 9100000,
     "configurations": [
       {
@@ -629,36 +1092,65 @@
     "featured": false,
     "launchedOn": "2026-10-26",
     "images": [
-      "/images/brand/project-tranquila.webp",
-      "plot-sunrise",
-      "villa-garden",
-      "house-lawn",
-      "farmhouse-dusk"
+      "/images/brand/tranquila-1.webp",
+      "/images/brand/tranquila-2.webp",
+      "/images/brand/tranquila-3.webp",
+      "/images/brand/tranquila-4.webp",
+      "/images/brand/tranquila-5.webp",
+      "/images/brand/tranquila-6.webp",
+      "/images/brand/tranquila-7.webp",
+      "/images/brand/tranquila-8.webp",
+      "/images/brand/tranquila-9.webp",
+      "/images/brand/tranquila-10.webp",
+      "/images/brand/tranquila-master-plan.webp",
+      "/images/brand/tranquila-location-map.webp"
     ],
-    "description": "A gated plotted community of 279 villa plots on 20 acres along Sarjapur–Attibele Road, so you can design and build your own home. The layout has wide internal roads, avenue planting, a forest walk and a clubhouse with an infinity pool, and sits close to the planned SWIFT City and STRR. RERA and STRR approved.",
+    "description": "A premium gated plotted community of 279 villa plots on 20 acres off Sarjapur–Attibele Road, right beside the upcoming 1,500+ acre SWIFT City. Plots of 1,200 to 1,500 sq.ft give you the freedom to build your own home, with wide internal roads, avenue plantations, landscaped parks and well-planned civic infrastructure. Over 30 outdoor amenities — a forest walk, tree house, hammocks, amphitheatre, volleyball and multipurpose courts, pet park and kids' play areas — plus a clubhouse with an infinity pool, gym, guest rooms and indoor games. The STRR, Bengaluru Business Corridor (PRR) and Electronic City metro connectivity strengthen the corridor's long-term growth. RERA and STRR approved.",
     "highlights": [
       "279 villa plots on 20 acres — build your own home",
-      "1,200 and 1,500 sq.ft East-facing plots with 12 m roads",
-      "Clubhouse with infinity pool, gym and guest rooms",
-      "Forest walk, tree house, pet park and sports courts",
-      "Near the planned SWIFT City and STRR",
-      "RERA and STRR approved; possession Dec 2026"
+      "1,200–1,500 sq.ft plots, including 30x40 and 30x50 East-facing plots with 12 m roads",
+      "Beside the upcoming 1,500+ acre SWIFT City",
+      "Clubhouse with infinity pool, gym, guest rooms and indoor games",
+      "Forest walk, tree house, amphitheatre, pet park and sports courts",
+      "RERA and STRR approved; possession targeted Dec 2026"
     ],
     "amenities": [
-      "Gated Community",
+      "Infinity Swimming Pool",
       "Clubhouse",
-      "Swimming Pool",
-      "Gymnasium",
-      "Yoga Deck",
-      "Jogging Track",
-      "Children's Play Area",
-      "Senior Citizen Zone",
-      "Pet Park",
-      "Skating Rink",
+      "Gym",
+      "Yoga / Meditation Deck",
+      "Terrace Party Lawn",
       "Indoor Games",
+      "TT Room",
+      "Pool & Billiards",
+      "Multi Purpose Hall",
+      "Guest Rooms",
+      "Creche",
+      "Kids' Play Area",
+      "Forest Walk",
+      "Tree House",
+      "Hammocks",
+      "Fire Pit",
+      "Skating Rink",
+      "Kitchen Garden",
+      "Jogging / Walking Track",
+      "Sculpture Park",
+      "Multipurpose Lawn (Futsal, Yoga)",
       "Amphitheatre",
-      "Landscaped Gardens",
-      "24x7 Security"
+      "Pergola with Climbers",
+      "Giant Chess",
+      "Snake and Ladder",
+      "Volleyball Court",
+      "Multipurpose Court (Tennis / Basketball)",
+      "Outdoor Gym",
+      "Children Play Area (3–12 yrs)",
+      "Sand Pit",
+      "Meditation Pavilion",
+      "Reflexology Pathway",
+      "Elders Chit Chat Zone",
+      "Pet Park",
+      "Security Cabin",
+      "Bus Waiting Bay"
     ],
     "floorPlans": [],
     "nearby": [
@@ -668,9 +1160,34 @@
         "category": "school"
       },
       {
+        "name": "St. Philomena's PU & Degree College",
+        "distance": "12 min",
+        "category": "school"
+      },
+      {
+        "name": "Jnana Jyoti Public School",
+        "distance": "15 min",
+        "category": "school"
+      },
+      {
         "name": "Azim Premji University",
         "distance": "15 min",
         "category": "school"
+      },
+      {
+        "name": "Oxford Medical College Hospital",
+        "distance": "19 min",
+        "category": "hospital"
+      },
+      {
+        "name": "Oakridge International School",
+        "distance": "24 min",
+        "category": "school"
+      },
+      {
+        "name": "SWIFT City (upcoming)",
+        "distance": "Adjacent",
+        "category": "office"
       },
       {
         "name": "Wipro SEZ",
@@ -678,22 +1195,12 @@
         "category": "office"
       },
       {
-        "name": "Kalppa Vriksha Hospital",
-        "distance": "14 min",
-        "category": "hospital"
-      },
-      {
         "name": "Decathlon",
         "distance": "13 min",
         "category": "shopping"
-      },
-      {
-        "name": "Whitefield",
-        "distance": "25 min",
-        "category": "transit"
       }
     ],
-    "representativeImages": true,
-    "cover": "/images/brand/project-tranquila.webp"
+    "representativeImages": false,
+    "cover": "/images/brand/tranquila-1.webp"
   }
 ]

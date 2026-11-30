@@ -31,8 +31,6 @@ interface ListingBase {
   lat: number;
   lng: number;
   images: string[];
-  /** Optional card/thumbnail image (path under /public); falls back to images[0]. */
-  cover?: string;
   amenities: string[];
   description: string;
   featured?: boolean;
@@ -40,6 +38,38 @@ interface ListingBase {
   isSample?: boolean;
   /** Photos are stand-ins, not of this property — shows a "Representative images" note. */
   representativeImages?: boolean;
+  /** Set on live (Firebase) copies that have been saved through the admin — only those override the built-in data. */
+  editedInAdmin?: boolean;
+  /** ISO time of the last admin save (live copies only). */
+  liveUpdatedAt?: string;
+  /** ISO time the built-in site data for this listing was last updated; if newer than the admin save, the site data wins. */
+  contentUpdatedAt?: string;
+  /** Per-field corrections in the site data: { field: ISO time }. Each listed field wins over an admin save made before that time. */
+  fieldsUpdatedAt?: Record<string, string>;
+  /** When false, listing is hidden from the public site. Defaults to true for seed/JSON data. */
+  published?: boolean;
+  /** Optional project/property walkthrough video (Firebase Storage download URL). */
+  videoUrl?: string;
+  /** Storage object path for deleting the video from admin. */
+  videoStoragePath?: string;
+}
+
+export interface ProjectFaq {
+  question: string;
+  answer: string;
+}
+
+export interface ProjectContact {
+  phone?: string;
+  whatsapp?: string;
+  email?: string;
+  note?: string;
+}
+
+export interface ProjectTestimonial {
+  name: string;
+  context?: string;
+  quote: string;
 }
 
 export interface Project extends ListingBase {
@@ -60,31 +90,79 @@ export interface Project extends ListingBase {
   floorPlans: FloorPlan[];
   nearby: NearbyPlace[];
   launchedOn: string;
+  /** Optional FAQs shown on the project detail page. */
+  faqs?: ProjectFaq[];
+  /** Optional project-specific contact overrides. */
+  contact?: ProjectContact;
+  /** Optional testimonials specific to this project. */
+  testimonials?: ProjectTestimonial[];
+  /** Downloadable brochure (PDF) — a Firebase Storage URL uploaded in the admin, or any public link. */
+  brochureUrl?: string;
+}
+
+export interface Lead {
+  id?: string;
+  name: string;
+  phone: string;
+  email?: string;
+  interest?: string;
+  city?: string;
+  message?: string;
+  listingTitle?: string;
+  listingUrl?: string;
+  source: string;
+  createdAt?: string;
+  updatedAt?: string;
+  status?: "new" | "contacted" | "closed";
+  /** Visitor ticked "agree to receive promotional content" on the enquiry form. */
+  marketingConsent?: boolean;
+}
+
+/** CMS-managed page hero/banner media (Firestore text meta + Storage file). */
+export type BannerPageId =
+  | "home"
+  | "new-projects"
+  | "resale"
+  | "rentals"
+  | "blogs"
+  | "about"
+  | "careers"
+  | "contact"
+  | "interiors";
+
+export interface PageBanner {
+  id: BannerPageId;
+  mediaType: "image" | "video";
+  mediaUrl: string;
+  mediaStoragePath?: string;
+  updatedAt?: string;
 }
 
 export interface ResaleProperty extends ListingBase {
   title: string;
   propertyType: string;
-  /** Omit to show "Price on request". */
-  price?: number;
+  price: number;
   bhk: number;
   bathrooms: number;
   balconies: number;
-  carpetArea: number;
+  carpetArea?: number | null;
   builtUpArea: number;
   floor: string;
-  totalFloors?: number;
+  totalFloors: number;
   facing: string;
-  furnishing: "furnished" | "semi-furnished" | "unfurnished" | "not-confirmed";
+  furnishing: "furnished" | "semi-furnished" | "unfurnished" | "not-confirmed" | string;
   furnishingDetails: string[];
   parking: string;
-  /** Omit for under-construction homes (shown as "Under construction" when readyToMove is false). */
-  ageYears?: number;
+  ageYears: number;
   readyToMove: boolean;
   ownership: string;
   postedOn: string;
-  /** Fields still to be confirmed, e.g. ["builtUpArea", "floor", "parking"] — shown with an asterisk. */
-  tentative?: string[];
+  /** Tower or block, e.g. "Tower B". */
+  tower?: string;
+  /** Flat / unit number, e.g. "2507". */
+  unitNo?: string;
+  /** Expected handover, e.g. "July 2027" (shown instead of the generic status when set). */
+  possession?: string;
 }
 
 export interface RentalProperty extends ListingBase {
@@ -95,15 +173,26 @@ export interface RentalProperty extends ListingBase {
   maintenance: number;
   bhk: number;
   bathrooms: number;
-  carpetArea: number;
+  carpetArea?: number | null;
   floor: string;
   totalFloors: number;
-  furnishing: "furnished" | "semi-furnished" | "unfurnished";
+  furnishing: "furnished" | "semi-furnished" | "unfurnished" | "not-confirmed" | string;
   furnishingDetails: string[];
   parking: string;
   availableFrom: string;
   tenantPreference: string[];
   postedOn: string;
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  body: string;
+  coverImage: string;
+  author: string;
+  published: boolean;
+  publishedAt: string;
 }
 
 export interface InteriorService {
@@ -120,6 +209,8 @@ export interface InteriorProject {
   title: string;
   category: string;
   location: string;
+  /** Design concept (generated/visualised), not a completed client project: shown with a "Design concept" label, no location pin. */
+  concept?: boolean;
   description: string;
   image: string;
   gallery: string[];

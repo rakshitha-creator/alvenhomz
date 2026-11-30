@@ -26,17 +26,20 @@ export default function Gallery({ images, title }: { images: string[]; title: st
     };
   }, [open, go]);
 
-  const alt = (i: number) => `${title} – photo ${i + 1} of ${count}`;
+  const alt = (i: number) => `${title} – ${describe(images[i]) ?? `photo ${i + 1} of ${count}`}`;
 
   return (
     <div>
-      <div className="grid gap-2 sm:grid-cols-4 sm:grid-rows-2">
+      <div className="grid gap-2 sm:h-[460px] sm:grid-cols-4 sm:grid-rows-2">
         <div className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-sand sm:col-span-3 sm:row-span-2 sm:aspect-auto sm:h-[460px]">
           <button type="button" onClick={() => setOpen(true)} className="block h-full w-full" aria-label="Open photo gallery">
+            {/* Whole photo, never cropped: portrait and landscape shots sit on a blurred copy of themselves. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img(images[index])} alt={alt(index)} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]" fetchPriority="high" />
+            <img src={img(images[index], "sm")} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-90" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img key={images[index]} src={img(images[index])} alt={alt(index)} className="relative h-full w-full object-contain animate-fade-in" fetchPriority="high" />
           </button>
-          <span className="pointer-events-none absolute right-4 bottom-4 flex items-center gap-1.5 rounded-full bg-navy-950/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+          <span className="pointer-events-none absolute right-4 bottom-4 flex items-center gap-1.5 rounded-full bg-espresso-950/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
             <Expand className="h-3.5 w-3.5" /> {index + 1} / {count}
           </span>
           {count > 1 && (
@@ -58,13 +61,13 @@ export default function Gallery({ images, title }: { images: string[]; title: st
               setIndex(i + 1);
               setOpen(true);
             }}
-            className="relative hidden overflow-hidden rounded-2xl bg-sand sm:block"
+            className="relative hidden min-h-0 overflow-hidden rounded-2xl bg-sand sm:block"
             aria-label={`View photo ${i + 2}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img(name, "sm")} alt={alt(i + 1)} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-105" />
+            <img src={img(name, "sm")} alt={alt(i + 1)} loading="eager" width={720} height={540} className="h-full w-full object-cover transition duration-500 hover:scale-105" />
             {i === 1 && count > 3 && (
-              <span className="absolute inset-0 flex items-center justify-center bg-navy-950/55 text-sm font-semibold text-white">+{count - 3} photos</span>
+              <span className="absolute inset-0 flex items-center justify-center bg-espresso-950/55 text-sm font-semibold text-white">+{count - 3} photos</span>
             )}
           </button>
         ))}
@@ -80,9 +83,9 @@ export default function Gallery({ images, title }: { images: string[]; title: st
       </div>
 
       {open && (
-        <div role="dialog" aria-modal="true" aria-label={`${title} photos`} className="fixed inset-0 z-[70] flex flex-col bg-navy-950/95 animate-fade-in">
+        <div role="dialog" aria-modal="true" aria-label={`${title} photos`} className="fixed inset-0 z-[70] flex flex-col bg-espresso-950/95 animate-fade-in">
           <div className="flex items-center justify-between px-4 py-3 text-white sm:px-6">
-            <p className="text-sm">
+            <p className="text-base">
               <span className="font-display text-lg">{title}</span>
               <span className="ml-3 text-white/60">{index + 1} / {count}</span>
             </p>
@@ -116,4 +119,27 @@ export default function Gallery({ images, title }: { images: string[]; title: st
       )}
     </div>
   );
+}
+
+const ROOM_WORDS: [RegExp, string][] = [
+  [/master-?plan/i, "master plan"],
+  [/location-?map|metro-?map/i, "location map"],
+  [/plan-|floor-?plan/i, "floor plan"],
+  [/living/i, "living room"],
+  [/kitchen/i, "kitchen"],
+  [/bedroom/i, "bedroom"],
+  [/bath|toilet/i, "bathroom"],
+  [/wardrobe/i, "wardrobe"],
+  [/dining/i, "dining area"],
+  [/pool/i, "swimming pool"],
+  [/club/i, "clubhouse"],
+  [/entrance|entry|gate/i, "entrance"],
+  [/aerial/i, "aerial view"],
+  [/elevation|tower|facade|building/i, "building exterior"],
+];
+
+/** A short description of a photo from its file name, for alt text (e.g. "kitchen", "floor plan"). */
+function describe(src: string): string | undefined {
+  const name = decodeURIComponent(src.split("?")[0].split("/").pop() ?? "");
+  return ROOM_WORDS.find(([re]) => re.test(name))?.[1];
 }

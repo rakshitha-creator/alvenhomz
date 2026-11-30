@@ -12,10 +12,6 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Renamed listings: keep old shared links working
-  RewriteRule ^resale-properties/3-bhk-apartment-indiranagar-bengaluru/?$ /resale-properties/3-bhk-apartment-abhee-celestial-city/ [L,R=301]
-  RewriteRule ^resale-properties/4-bhk-villa-whitefield-bengaluru/?$ /resale-properties/2-bhk-apartment-abhee-celestial-city/ [L,R=301]
-
   # Redirect www to the bare domain? Uncomment ONE of the two blocks below if needed.
   # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   # RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
@@ -32,6 +28,20 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.*)$ $1.html [L]
+
+  # CMS detail fallbacks — unknown slugs load the client shell at …/_/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^new-projects/([^/]+)/?$ /new-projects/_/index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^resale-properties/([^/]+)/?$ /resale-properties/_/index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^rental-properties/([^/]+)/?$ /rental-properties/_/index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blogs/([^/]+)/?$ /blogs/_/index.html [L]
 </IfModule>
 
 # Compression
@@ -59,7 +69,10 @@ ErrorDocument 404 /404.html
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob: https://firebasestorage.googleapis.com; connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.firebaseio.com wss://*.firebaseio.com https://firebasestorage.googleapis.com https://us-central1-email-js-1a09b.cloudfunctions.net; frame-src https://www.google.com https://maps.google.com https://*.firebaseapp.com https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://wa.me mailto:; object-src 'none'"
 </IfModule>
 
 AddType image/webp .webp

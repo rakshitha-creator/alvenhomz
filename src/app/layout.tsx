@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import PublicChrome from "@/components/PublicChrome";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/data";
 import { absoluteUrl } from "@/lib/seo";
@@ -27,13 +25,12 @@ const playfair = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} – ${site.tagline} | New Projects, Resale, Rentals & Interiors`,
+    default: "Flats for Sale & Rent in Bengaluru | Interiors – Alven Homz",
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
-  keywords: ["real estate Bangalore", "Sarjapur Road apartments", "Abhee Ventures", "new projects", "resale flats", "rental apartments", "luxury villas", "interior design", "Alven Homz", "Alvenhomz"],
-  icons: { icon: "/favicon.svg", apple: "/images/brand/logo-dark.png" },
+  icons: { icon: "/favicon.svg", apple: "/images/alvenhomz-logo.png" },
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -55,28 +52,36 @@ const organizationLd = {
   "@type": "RealEstateAgent",
   name: site.name,
   url: site.url,
-  logo: absoluteUrl("/images/brand/logo-dark.png"),
+  logo: absoluteUrl("/images/alvenhomz-logo.png"),
   slogan: "Care • Trust • Value",
   image: absoluteUrl(img("villa-night")),
   description: site.description,
   telephone: site.phone,
   email: site.email,
-  address: { "@type": "PostalAddress", streetAddress: site.address, addressCountry: "IN" },
-  sameAs: Object.values(site.social),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address,
+    addressLocality: "Bengaluru",
+    addressRegion: "Karnataka",
+    postalCode: "560102",
+    addressCountry: "IN",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: Number(site.mapQuery.split(",")[0]), longitude: Number(site.mapQuery.split(",")[1]) },
+  areaServed: { "@type": "City", name: "Bengaluru" },
+  parentOrganization: { "@type": "Organization", name: "Abhee Ventures", url: "https://abheeventures.com/" },
+  // Only real profile links (placeholder home pages like instagram.com/ are left out).
+  sameAs: Object.values(site.social).filter((u) => /\.(com|in)\/[^/?#]+/.test(u)),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" data-scroll-behavior="smooth" className={`${manrope.variable} ${playfair.variable}`}>
       <body>
-        <a href="#main" className="sr-only z-[100] rounded-md bg-navy-900 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+        <a href="#main" className="sr-only z-[100] rounded-md bg-espresso-900 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content
         </a>
         <JsonLd data={organizationLd} />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <FloatingWhatsApp />
+        <PublicChrome>{children}</PublicChrome>
       </body>
     </html>
   );

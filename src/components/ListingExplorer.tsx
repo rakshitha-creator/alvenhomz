@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, SearchX, SlidersHorizontal, X } from "lucide-react";
 import ListingCard from "./ListingCard";
@@ -104,16 +104,30 @@ function applyFilters(items: ListingCardData[], f: Filters) {
 export default function ListingExplorer({
   kind,
   items,
-  suggestions,
+  suggestions = [],
+  emptyMessage,
 }: {
   kind: ListingKind;
   items: ListingCardData[];
-  suggestions: string[];
+  suggestions?: string[];
+  /** Copy for the zero-results state (filters or no inventory). */
+  emptyMessage?: string;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const filters = useMemo(() => readFilters(new URLSearchParams(searchParams.toString())), [searchParams]);
+  // Filters live in the URL query. Read it after mount (not via useSearchParams) so the static HTML renders every
+  // card instead of a Suspense fallback, which is what search engines and the first paint see.
+  const [search, setSearch] = useState("");
+  useEffect(() => {
+    const sync = () => setSearch(window.location.search);
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+  const replaceUrl = (url: string) => {
+    window.history.replaceState(window.history.state, "", url);
+    setSearch(url.includes("?") ? url.slice(url.indexOf("?")) : "");
+  };
+  const filters = useMemo(() => readFilters(new URLSearchParams(search)), [search]);
   const [drawer, setDrawer] = useState(false);
   const [q, setQ] = useState(filters.q);
 
@@ -125,7 +139,7 @@ export default function ListingExplorer({
   const update = (patch: Partial<Filters>, keepPage = false) => {
     const next = { ...filters, ...patch, page: keepPage ? (patch.page ?? filters.page) : 1 };
     const qs = toQuery(next);
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    replaceUrl(qs ? `${pathname}?${qs}` : pathname);
   };
 
   // Debounce free-text location search.
@@ -141,13 +155,36 @@ export default function ListingExplorer({
     update({ [key]: cur.includes(value) ? cur.filter((v) => v !== value) : [...cur, value] });
   };
 
+  // The "Featured" badge goes on the first two featured listings only.
+  const topFeatured = useMemo(() => new Set(items.filter((x) => x.featured).slice(0, 2).map((x) => x.slug)), [items]);
   const results = useMemo(() => applyFilters([...items], filters), [items, filters]);
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const page = Math.min(filters.page, pages);
   const visible = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const cities = useMemo(() => [...new Set(items.map((i) => i.city))].sort(), [items]);
-  const types = useMemo(() => [...new Set(items.map((i) => i.propertyType))], [items]);
+  const cities = useMemo(() => [...new Set(items.map((i) => i.city).filter(Boolean))].sort(), [items]);
+  const types = useMemo(() => [...new Set(items.map((i) => i.propertyType).filter(Boolean))], [items]);
+  const bhkOptions = useMemo(() => {
+    const set = new Set<string>();
+    for (const it of items) {
+      for (const b of it.bhks) set.add(b >= 5 ? "5" : String(b));
+    }
+    return [...set].sort((a, b) => Number(a) - Number(b));
+  }, [items]);
+  const statusOptions = useMemo(
+    () => [...new Set(items.map((i) => i.status).filter(Boolean) as string[])],
+    [items],
+  );
+  const furnishingOptions = useMemo(
+    () => [...new Set(items.map((i) => i.furnishing).filter(Boolean) as string[])],
+    [items],
+  );
+  const tenantOptions = useMemo(() => {
+    const set = new Set<string>();
+    for (const it of items) for (const t of it.tenantPreference ?? []) set.add(t);
+    return [...set];
+  }, [items]);
+
   const steps = kind === "rental" ? RENT_STEPS : BUY_STEPS;
   const priceLabel = kind === "rental" ? "Monthly rent" : "Budget";
 
@@ -164,27 +201,31 @@ export default function ListingExplorer({
 
   const clearAll = () => {
     setQ("");
-    router.replace(filters.sort ? `${pathname}?sort=${filters.sort}` : pathname, { scroll: false });
+    replaceUrl(filters.sort ? `${pathname}?sort=${filters.sort}` : pathname);
   };
 
   const panel = (
-    <div className="space-y-7">
+    <div className="space-y-6">
       <FilterGroup title="Location">
         <LocationInput value={q} onChange={setQ} suggestions={suggestions} placeholder="Locality, city or project" />
-        <label htmlFor={`${kind}-city`} className="sr-only">City</label>
-        <select id={`${kind}-city`} value={filters.city} onChange={(e) => update({ city: e.target.value })} className="input mt-3">
-          <option value="">All cities</option>
-          {cities.map((c) => (
-            <option key={c} value={c}>{c}</option>
-          ))}
-        </select>
+        {cities.length > 1 && (
+          <div className="mt-2.5">
+            <label htmlFor={`${kind}-city`} className="sr-only">City</label>
+            <select id={`${kind}-city`} value={filters.city} onChange={(e) => update({ city: e.target.value })} className="input px-3">
+              <option value="">All cities</option>
+              {cities.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+        )}
       </FilterGroup>
 
       <FilterGroup title={priceLabel}>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2">
           <div>
             <label htmlFor={`${kind}-min`} className="sr-only">Minimum</label>
-            <select id={`${kind}-min`} value={filters.min} onChange={(e) => update({ min: e.target.value })} className="input px-3">
+            <select id={`${kind}-min`} value={filters.min} onChange={(e) => update({ min: e.target.value })} className="input px-2 text-xs">
               <option value="">No min</option>
               {steps.map((s) => (
                 <option key={s} value={s} disabled={!!filters.max && s >= Number(filters.max)}>{formatINR(s)}</option>
@@ -193,7 +234,7 @@ export default function ListingExplorer({
           </div>
           <div>
             <label htmlFor={`${kind}-max`} className="sr-only">Maximum</label>
-            <select id={`${kind}-max`} value={filters.max} onChange={(e) => update({ max: e.target.value })} className="input px-3">
+            <select id={`${kind}-max`} value={filters.max} onChange={(e) => update({ max: e.target.value })} className="input px-2 text-xs">
               <option value="">No max</option>
               {steps.map((s) => (
                 <option key={s} value={s} disabled={!!filters.min && s <= Number(filters.min)}>{formatINR(s)}</option>
@@ -203,44 +244,60 @@ export default function ListingExplorer({
         </div>
       </FilterGroup>
 
-      <FilterGroup title="BHK">
-        <Chips
-          options={["1", "2", "3", "4", "5"].map((v) => ({ value: v, label: v === "5" ? "5+ BHK" : `${v} BHK` }))}
-          selected={filters.bhk}
-          onToggle={(v) => toggle("bhk", v)}
-        />
-      </FilterGroup>
+      {bhkOptions.length > 0 && (
+        <FilterGroup title="BHK">
+          <Chips
+            options={bhkOptions.map((v) => ({ value: v, label: v === "5" ? "5+ BHK" : `${v} BHK` }))}
+            selected={filters.bhk}
+            onToggle={(v) => toggle("bhk", v)}
+          />
+        </FilterGroup>
+      )}
 
-      <FilterGroup title="Property type">
-        <Chips options={types.map((t) => ({ value: t, label: PROPERTY_TYPES[t] ?? t }))} selected={filters.type} onToggle={(v) => toggle("type", v)} />
-      </FilterGroup>
+      {types.length > 0 && (
+        <FilterGroup title="Property type">
+          <Chips options={types.map((t) => ({ value: t, label: PROPERTY_TYPES[t] ?? t }))} selected={filters.type} onToggle={(v) => toggle("type", v)} />
+        </FilterGroup>
+      )}
 
-      {kind === "project" && (
+      {kind === "project" && statusOptions.length > 0 && (
         <FilterGroup title="Project status">
-          <Chips options={Object.entries(PROJECT_STATUS).map(([value, label]) => ({ value, label }))} selected={filters.status} onToggle={(v) => toggle("status", v)} />
+          <Chips
+            options={statusOptions.map((value) => ({ value, label: PROJECT_STATUS[value] ?? value }))}
+            selected={filters.status}
+            onToggle={(v) => toggle("status", v)}
+          />
         </FilterGroup>
       )}
 
-      {kind !== "project" && (
+      {kind !== "project" && furnishingOptions.length > 0 && (
         <FilterGroup title="Furnishing">
-          <Chips options={Object.entries(FURNISHING).map(([value, label]) => ({ value, label }))} selected={filters.furnishing} onToggle={(v) => toggle("furnishing", v)} />
+          <Chips
+            options={furnishingOptions.map((value) => ({ value, label: FURNISHING[value] ?? value }))}
+            selected={filters.furnishing}
+            onToggle={(v) => toggle("furnishing", v)}
+          />
         </FilterGroup>
       )}
 
-      {kind === "rental" && (
+      {kind === "rental" && tenantOptions.length > 0 && (
         <FilterGroup title="Preferred tenants">
-          <Chips options={Object.entries(TENANT_PREFERENCE).map(([value, label]) => ({ value, label }))} selected={filters.tenant} onToggle={(v) => toggle("tenant", v)} />
+          <Chips
+            options={tenantOptions.map((value) => ({ value, label: TENANT_PREFERENCE[value] ?? value }))}
+            selected={filters.tenant}
+            onToggle={(v) => toggle("tenant", v)}
+          />
         </FilterGroup>
       )}
     </div>
   );
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[300px_1fr]">
+    <div className="grid gap-6 lg:grid-cols-[210px_1fr]">
       <aside className="hidden lg:block">
-        <div className="card sticky top-24 p-6">
-          <div className="mb-6 flex items-center justify-between">
-            <h2 className="font-sans text-base font-bold">Filters</h2>
+        <div className="card sticky top-24 p-4">
+          <div className="mb-5 flex items-center justify-between">
+            <p className="font-sans text-base font-bold text-navy-900">Filters</p>
             {activeCount > 0 && (
               <button type="button" onClick={clearAll} className="text-xs font-semibold text-gold-600 hover:text-navy-900">
                 Clear all
@@ -253,18 +310,35 @@ export default function ListingExplorer({
 
       <div>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted" aria-live="polite">
-            <span className="font-semibold text-navy-900">{results.length}</span> {results.length === 1 ? "property" : "properties"} found
+          <p className="text-base text-muted" aria-live="polite">
+            Showing <span className="font-semibold text-navy-900">{results.length}</span>{" "}
+            {results.length === 1 ? "property" : "properties"}
+            {activeCount > 0 && <span className="text-xs text-muted"> ({activeCount} active filter{activeCount > 1 ? "s" : ""})</span>}
           </p>
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={() => setDrawer(true)} className="btn-outline py-2.5 lg:hidden">
-              <SlidersHorizontal className="h-4 w-4" /> Filters
-              {activeCount > 0 && <span className="rounded-full bg-gold-500 px-1.5 text-[11px] text-navy-950">{activeCount}</span>}
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setDrawer(true)}
+              className="btn-outline flex items-center gap-2 py-2 text-xs lg:hidden"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" /> Filters
+              {activeCount > 0 && <span className="rounded-full bg-gold-500 px-1.5 py-0.5 text-xs font-bold text-navy-950">{activeCount}</span>}
             </button>
-            <label htmlFor={`${kind}-sort`} className="sr-only">Sort by</label>
-            <select id={`${kind}-sort`} value={filters.sort} onChange={(e) => update({ sort: e.target.value })} className="input w-auto rounded-full py-2.5 pr-9">
+
+            <label htmlFor="sort-by" className="sr-only">
+              Sort by
+            </label>
+            <select
+              id="sort-by"
+              value={filters.sort}
+              onChange={(e) => update({ sort: e.target.value })}
+              className="input w-auto py-2 text-xs"
+            >
               {SORTS.map((s) => (
-                <option key={s.value} value={s.value}>{s.label}</option>
+                <option key={s.value} value={s.value}>
+                  {s.label}
+                </option>
               ))}
             </select>
           </div>
@@ -274,7 +348,7 @@ export default function ListingExplorer({
           <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {visible.map((item, i) => (
               <li key={item.slug} className="animate-fade-up" style={{ animationDelay: `${i * 40}ms` }}>
-                <ListingCard item={item} priority={i < 3} />
+                <ListingCard item={item} priority={i < 3} showFeatured={topFeatured.has(item.slug)} />
               </li>
             ))}
           </ul>
@@ -283,9 +357,18 @@ export default function ListingExplorer({
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-ivory text-gold-600">
               <SearchX className="h-6 w-6" />
             </span>
-            <h3 className="mt-5 text-xl font-semibold">No properties match these filters</h3>
-            <p className="mt-2 max-w-sm text-sm text-muted">Try widening your budget or removing a filter. Our advisors can also share off-market options on WhatsApp.</p>
-            <button type="button" onClick={clearAll} className="btn-primary mt-6">Clear filters</button>
+            <h3 className="mt-5 text-xl font-semibold">{items.length ? "No matches" : "Nothing listed right now"}</h3>
+            <p className="mt-2 max-w-md text-base text-muted">
+              {emptyMessage ?? "No properties match these filters. Broaden your search or tell us what you are looking for."}
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {items.length > 0 && (
+                <button type="button" onClick={clearAll} className="btn-outline">Clear Filters</button>
+              )}
+              <a href={`/contact-us/?topic=${kind === "rental" ? "rent" : kind === "resale" ? "resale" : "new-project"}#enquiry`} className="btn-primary">
+                Tell us what you need
+              </a>
+            </div>
           </div>
         )}
 
@@ -306,12 +389,11 @@ export default function ListingExplorer({
         )}
       </div>
 
-      {/* Mobile filter drawer */}
       <div className={cn("fixed inset-0 z-[60] lg:hidden", drawer ? "visible" : "invisible")} role="dialog" aria-modal="true" aria-label="Filters">
-        <button type="button" aria-label="Close filters" onClick={() => setDrawer(false)} className={cn("absolute inset-0 bg-navy-950/50 transition-opacity", drawer ? "opacity-100" : "opacity-0")} />
+        <button type="button" aria-label="Close filters" onClick={() => setDrawer(false)} className={cn("absolute inset-0 bg-espresso-950/50 transition-opacity", drawer ? "opacity-100" : "opacity-0")} />
         <div className={cn("absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-3xl bg-white transition-transform duration-300", drawer ? "translate-y-0" : "translate-y-full")}>
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
-            <h2 className="font-sans text-base font-bold">Filters</h2>
+            <p className="font-sans text-base font-bold text-navy-900">Filters</p>
             <button type="button" onClick={() => setDrawer(false)} aria-label="Close filters" className="flex h-9 w-9 items-center justify-center rounded-full bg-ivory">
               <X className="h-4 w-4" />
             </button>
@@ -330,7 +412,7 @@ export default function ListingExplorer({
 function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset>
-      <legend className="label mb-3">{title}</legend>
+      <legend className="label mb-2 text-xs font-bold text-navy-900">{title}</legend>
       {children}
     </fieldset>
   );
@@ -338,11 +420,11 @@ function FilterGroup({ title, children }: { title: string; children: React.React
 
 function Chips({ options, selected, onToggle }: { options: { value: string; label: string }[]; selected: string[]; onToggle: (v: string) => void }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-1.5">
       {options.map((o) => {
         const on = selected.includes(o.value);
         return (
-          <button key={o.value} type="button" aria-pressed={on} onClick={() => onToggle(o.value)} className={cn("chip py-1.5 text-xs", on && "chip-active")}>
+          <button key={o.value} type="button" aria-pressed={on} onClick={() => onToggle(o.value)} className={cn("chip py-1 px-2.5 text-xs", on && "chip-active")}>
             {o.label}
           </button>
         );
@@ -376,7 +458,7 @@ function PageButton({
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-sm font-semibold transition disabled:opacity-40",
-        active ? "border-navy-900 bg-navy-900 text-white" : "border-line bg-white text-navy-900 hover:border-navy-700/40",
+        active ? "border-espresso-900 bg-espresso-900 text-white" : "border-line bg-white text-navy-900 hover:border-navy-700/40",
       )}
     >
       {children}
@@ -386,7 +468,7 @@ function PageButton({
 
 export function ExplorerSkeleton() {
   return (
-    <div className="grid gap-8 lg:grid-cols-[300px_1fr]" aria-busy="true" aria-label="Loading properties">
+    <div className="grid gap-6 lg:grid-cols-[210px_1fr]" aria-busy="true" aria-label="Loading properties">
       <div className="card hidden h-[560px] animate-pulse bg-ivory lg:block" />
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }).map((_, i) => (

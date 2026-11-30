@@ -15,7 +15,7 @@ import type {
   ResaleProperty,
   Testimonial,
 } from "./types";
-import { FURNISHING, furnishingLabel, KIND_BASE, PROJECT_STATUS, PROPERTY_TYPES } from "./constants";
+import { FURNISHING, KIND_BASE, PROJECT_STATUS, PROPERTY_TYPES } from "./constants";
 import { bhkLabel, formatArea, formatINR } from "./utils";
 
 export const site = siteJson;
@@ -71,7 +71,7 @@ export function projectCard(p: Project): ListingCardData {
     subtitle: `by ${p.developer}`,
     city: p.city,
     locality: p.locality,
-    image: p.cover ?? p.images[0],
+    image: p.images[0],
     price: p.priceFrom,
     priceLabel: formatINR(p.priceFrom),
     priceNote: "onwards",
@@ -93,18 +93,18 @@ export function resaleCard(p: ResaleProperty): ListingCardData {
     slug: p.slug,
     href: `${KIND_BASE.resale}/${p.slug}/`,
     title: p.title,
-    subtitle: PROPERTY_TYPES[p.propertyType] ?? p.propertyType,
+    subtitle: [p.tower, p.unitNo && `Unit ${p.unitNo}`, p.possession && `Possession ${p.possession}`].filter(Boolean).join(" · ") || (PROPERTY_TYPES[p.propertyType] ?? p.propertyType),
     city: p.city,
     locality: p.locality,
-    image: p.cover ?? p.images[0],
-    price: p.price ?? 0,
+    image: p.images[0],
+    price: p.price,
     priceLabel: formatINR(p.price),
-    priceNote: p.price ? `₹${Math.round(p.price / p.builtUpArea).toLocaleString("en-IN")}/sq.ft` : "",
+    priceNote: p.price > 0 ? `₹${Math.round(p.price / p.builtUpArea).toLocaleString("en-IN")}/sq.ft` : "",
     bhks: p.bhk ? [p.bhk] : [],
     propertyType: p.propertyType,
     typeLabel: PROPERTY_TYPES[p.propertyType] ?? p.propertyType,
     furnishing: p.furnishing,
-    specs: [p.bhk ? bhkLabel(p.bhk) : PROPERTY_TYPES[p.propertyType], formatArea(p.builtUpArea), p.readyToMove ? furnishingLabel(p.furnishing) : "Under construction"],
+    specs: [p.bhk ? bhkLabel(p.bhk) : PROPERTY_TYPES[p.propertyType], formatArea(p.builtUpArea), FURNISHING[p.furnishing] ?? p.furnishing],
     date: p.postedOn,
     featured: !!p.featured,
     isSample: !!p.isSample,
@@ -120,7 +120,7 @@ export function rentalCard(p: RentalProperty): ListingCardData {
     subtitle: PROPERTY_TYPES[p.propertyType] ?? p.propertyType,
     city: p.city,
     locality: p.locality,
-    image: p.cover ?? p.images[0],
+    image: p.images[0],
     price: p.rent,
     priceLabel: formatINR(p.rent, { short: false }),
     priceNote: "/ month",
@@ -167,7 +167,11 @@ export function allCities() {
 }
 
 /** Suggestions for the location search box: "Locality, City" plus bare city names. */
-/** Localities of the Abhee projects (new + resale) by default; the rentals page passes its own listings. */
-export function locationSuggestions(items: { locality: string; city: string }[] = [...projects, ...resaleProperties]) {
-  return [...new Set(items.map((p) => `${p.locality}, ${p.city}`))].sort();
+export function locationSuggestions() {
+  const set = new Set<string>();
+  for (const p of [...projects, ...resaleProperties, ...rentalProperties]) {
+    set.add(p.city);
+    set.add(`${p.locality}, ${p.city}`);
+  }
+  return [...set].sort();
 }
