@@ -4,6 +4,7 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+*.zip
 .env.local
 .env*.local
 serviceAccount.json
