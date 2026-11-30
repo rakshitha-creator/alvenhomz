@@ -23,6 +23,8 @@ export const FURNISHING: Record<string, string> = {
   "not-confirmed": "Under construction",
 };
 
+export const furnishingLabel = (f: string) => FURNISHING[f] ?? "Not confirmed";
+
 export const TENANT_PREFERENCE: Record<string, string> = {
   family: "Family",
   bachelor: "Bachelors",
