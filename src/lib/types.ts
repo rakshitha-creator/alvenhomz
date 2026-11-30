@@ -44,6 +44,8 @@ interface ListingBase {
   liveUpdatedAt?: string;
   /** ISO time the built-in site data for this listing was last updated; if newer than the admin save, the site data wins. */
   contentUpdatedAt?: string;
+  /** Per-field corrections in the site data: { field: ISO time }. Each listed field wins over an admin save made before that time. */
+  fieldsUpdatedAt?: Record<string, string>;
   /** When false, listing is hidden from the public site. Defaults to true for seed/JSON data. */
   published?: boolean;
   /** Optional project/property walkthrough video (Firebase Storage download URL). */

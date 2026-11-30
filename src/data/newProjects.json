@@ -326,7 +326,11 @@
       }
     ],
     "representativeImages": false,
-    "cover": "/images/brand/codename-1.webp"
+    "cover": "/images/brand/codename-1.webp",
+    "fieldsUpdatedAt": {
+      "locality": "2026-11-26T00:00:00.000Z",
+      "address": "2026-11-26T00:00:00.000Z"
+    }
   },
   {
     "slug": "abhee-celestial-city-gunjur",
@@ -469,7 +473,11 @@
       }
     ],
     "representativeImages": false,
-    "cover": "/images/brand/celestial-1.webp"
+    "cover": "/images/brand/celestial-1.webp",
+    "fieldsUpdatedAt": {
+      "locality": "2026-11-26T00:00:00.000Z",
+      "description": "2026-11-26T00:00:00.000Z"
+    }
   },
   {
     "slug": "abhee-aaria-gunjur-lake",

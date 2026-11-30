@@ -6,7 +6,7 @@
  * Only import this from server components, generateStaticParams/generateMetadata and sitemap.
  */
 import { projects, rentalProperties, resaleProperties } from "./data";
-import { repairSplitList } from "./live-merge";
+import { applySiteCorrections, repairSplitList } from "./live-merge";
 import type { BlogPost, Project, RentalProperty, ResaleProperty } from "./types";
 
 const PROJECT_ID = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
@@ -81,7 +81,7 @@ async function merged<T extends { slug: string; highlights?: string[] }>(collect
     if (!l) return b;
     // Like the browser-side merge: empty admin fields (e.g. faqs: []) don't wipe out the website's data.
     const filled = Object.fromEntries(Object.entries(l).filter(([, v]) => v !== null && v !== undefined && !(Array.isArray(v) && v.length === 0)));
-    const item = { ...b, ...filled } as T;
+    const item = applySiteCorrections({ ...b, ...filled } as never, b as never, (l as { liveUpdatedAt?: string }).liveUpdatedAt) as T;
     if (item.highlights) item.highlights = repairSplitList(item.highlights, b.highlights);
     return item;
   });
