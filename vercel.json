@@ -71,19 +71,19 @@
   "rewrites": [
     {
       "source": "/new-projects/:slug/",
-      "destination": "/new-projects/_/index.html"
+      "destination": "/new-projects/_/"
     },
     {
       "source": "/resale-properties/:slug/",
-      "destination": "/resale-properties/_/index.html"
+      "destination": "/resale-properties/_/"
     },
     {
       "source": "/rental-properties/:slug/",
-      "destination": "/rental-properties/_/index.html"
+      "destination": "/rental-properties/_/"
     },
     {
       "source": "/blogs/:slug/",
-      "destination": "/blogs/_/index.html"
+      "destination": "/blogs/_/"
     }
   ]
 }
