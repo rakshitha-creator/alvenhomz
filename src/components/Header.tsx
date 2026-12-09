@@ -60,7 +60,7 @@ export default function Header() {
         )}
       >
         <div className="container-x flex h-[98px] items-center justify-between gap-6">
-          <Logo variant={solid ? "dark" : "light"} tagline={false} />
+          <Logo variant={solid ? "dark" : "light"} imgClassName="h-[84px] w-auto" />
 
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-1">
