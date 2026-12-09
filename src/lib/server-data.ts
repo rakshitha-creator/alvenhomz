@@ -32,6 +32,19 @@ function decodeFields(fields: Record<string, FsValue>) {
 
 const cache = new Map<string, Promise<Record<string, unknown>[]>>();
 
+/** The build reads Firestore several times in parallel; retry a failed read instead of silently using built-in data. */
+async function fetchWithRetry(url: string, init: RequestInit, tries = 4): Promise<Response> {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(url, init);
+      if (res.ok || i >= tries) return res;
+    } catch (e) {
+      if (i >= tries) throw e;
+    }
+    await new Promise((r) => setTimeout(r, 500 * i));
+  }
+}
+
 /** Published documents of a collection, with `editedInAdmin`/`liveUpdatedAt` derived like the client does. */
 function publishedDocs(collection: string) {
   if (!cache.has(collection)) {
@@ -40,7 +53,7 @@ function publishedDocs(collection: string) {
       (async () => {
         if (!PROJECT_ID || !API_KEY) return [];
         try {
-          const res = await fetch(
+          const res = await fetchWithRetry(
             `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents:runQuery?key=${API_KEY}`,
             {
               method: "POST",

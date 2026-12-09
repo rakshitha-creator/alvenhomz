@@ -67,5 +67,23 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/new-projects/:slug/",
+      "destination": "/new-projects/_/index.html"
+    },
+    {
+      "source": "/resale-properties/:slug/",
+      "destination": "/resale-properties/_/index.html"
+    },
+    {
+      "source": "/rental-properties/:slug/",
+      "destination": "/rental-properties/_/index.html"
+    },
+    {
+      "source": "/blogs/:slug/",
+      "destination": "/blogs/_/index.html"
+    }
   ]
 }

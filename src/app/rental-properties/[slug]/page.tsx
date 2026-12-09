@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import LiveDetail from "@/components/live/LiveDetail";
 import { getRentalList } from "@/lib/server-data";
 import { FURNISHING, PROPERTY_TYPES } from "@/lib/constants";
@@ -37,6 +36,8 @@ export default async function RentalDetailPage({ params }: Props) {
   if (slug === "_") return <LiveDetail kind="rental" />;
   const all = await getRentalList();
   const p = all.find((x) => x.slug === slug);
-  if (!p) notFound();
+  // Not in this build's data (e.g. the admin data couldn't be fetched while building): load it live in the browser
+  // rather than baking a "not found" page for a listing that exists.
+  if (!p) return <LiveDetail kind="rental" />;
   return <LiveDetail kind="rental" initial={p} all={all} />;
 }
