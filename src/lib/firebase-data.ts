@@ -274,16 +274,12 @@ export async function isSlugTaken(col: ListingCollection, slug: string, builtInS
 }
 
 /**
- * After a listing was saved under its new slug: remove the old copy. A built-in (website data) listing can't be
- * deleted, so its old slug keeps a published placeholder (`renamedTo`) that hides it and redirects visitors.
+ * After a listing was saved under its new slug: replace the old copy with a published placeholder (`renamedTo`).
+ * It hides the old copy (built-in website data included) and sends visitors on old links to the new address.
  */
-export async function retireOldSlug(col: ListingCollection, oldSlug: string, newSlug: string, oldIsBuiltIn: boolean) {
+export async function retireOldSlug(col: ListingCollection, oldSlug: string, newSlug: string, _oldIsBuiltIn?: boolean) {
   const db = getFirebaseDb();
-  if (oldIsBuiltIn) {
-    await setDoc(doc(db, col, oldSlug), { slug: oldSlug, renamedTo: newSlug, published: true, updatedAt: new Date().toISOString() });
-  } else {
-    await deleteDoc(doc(db, col, oldSlug));
-  }
+  await setDoc(doc(db, col, oldSlug), { slug: oldSlug, renamedTo: newSlug, published: true, updatedAt: new Date().toISOString() });
   await markDraft(col, oldSlug, false);
   // Earlier placeholders that pointed at the old slug now point at the new one.
   const older = await getDocs(query(collection(db, col), where("renamedTo", "==", oldSlug)));
