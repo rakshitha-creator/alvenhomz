@@ -36,6 +36,8 @@ interface ListingBase {
   featured?: boolean;
   /** Set on a placeholder left at an old slug after the listing's slug was changed in the admin. */
   renamedTo?: string;
+  /** Set on a placeholder for a listing deleted in the admin, so the website hides it (built-in copy and already-built pages too). */
+  removed?: boolean;
   /** Sample/demo content — shows a notice until replaced with verified data. */
   isSample?: boolean;
   /** Photos are stand-ins, not of this property — shows a "Representative images" note. */

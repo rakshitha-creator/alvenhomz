@@ -20,6 +20,10 @@ function EditInner() {
       return;
     }
     getAdminDoc<Project>("projects", slug).then((doc) => {
+      if (doc?.removed) {
+        setItem(null);
+        return;
+      }
       if (doc?.renamedTo) {
         window.location.replace(`/admin/projects/edit/?slug=${encodeURIComponent(doc.renamedTo)}`);
         return;

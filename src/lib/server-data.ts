@@ -6,7 +6,7 @@
  * Only import this from server components, generateStaticParams/generateMetadata and sitemap.
  */
 import { projects, rentalProperties, resaleProperties } from "./data";
-import { applySiteCorrections, repairSplitList } from "./live-merge";
+import { applySiteCorrections, repairSplitList, splitVisible } from "./live-merge";
 import type { BlogPost, Project, RentalProperty, ResaleProperty } from "./types";
 
 const PROJECT_ID = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
@@ -74,7 +74,9 @@ function publishedDocs(collection: string) {
 
 /** Admin-saved listings (over their built-in version) + built-in listings the admin doesn't have. Old seed-only docs are ignored. */
 async function merged<T extends { slug: string; highlights?: string[] }>(collection: string, builtIn: T[]): Promise<T[]> {
-  const live = (await publishedDocs(collection)).filter((d) => d.editedInAdmin) as unknown as T[];
+  // Same visibility as the live site: drafts, deleted listings and old slugs are hidden, built-in copies too.
+  const { items: visible, hidden } = splitVisible(await publishedDocs(collection));
+  const live = visible.filter((d) => d.editedInAdmin) as unknown as T[];
   const bySlug = new Map(live.map((l) => [l.slug, l]));
   const out = builtIn.map((b) => {
     const l = bySlug.get(b.slug);
@@ -86,7 +88,7 @@ async function merged<T extends { slug: string; highlights?: string[] }>(collect
     return item;
   });
   const extra = live.filter((l) => !builtIn.some((b) => b.slug === l.slug));
-  return [...extra, ...out].filter((x) => !(x as { renamedTo?: string }).renamedTo);
+  return [...extra, ...out].filter((x) => !hidden.has(x.slug));
 }
 
 export const getProjects = () => merged<Project>("projects", projects);

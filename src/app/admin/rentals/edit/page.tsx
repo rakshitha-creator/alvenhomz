@@ -20,6 +20,10 @@ function EditInner() {
       return;
     }
     getAdminDoc<RentalProperty>("rentalProperties", slug).then((doc) => {
+      if (doc?.removed) {
+        setItem(null);
+        return;
+      }
       if (doc?.renamedTo) {
         window.location.replace(`/admin/rentals/edit/?slug=${encodeURIComponent(doc.renamedTo)}`);
         return;

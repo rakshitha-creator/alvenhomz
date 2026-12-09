@@ -3,6 +3,34 @@ import type { Project, RentalProperty, ResaleProperty } from "./types";
 type Listing = Project | ResaleProperty | RentalProperty;
 
 /**
+ * The website shows what the admin shows. Each listing collection has one public "_hidden" document listing the
+ * slugs saved as Draft (the drafts themselves are private, so the site can't see them otherwise). Deleted listings
+ * and old slugs of renamed ones keep a public placeholder (`removed` / `renamedTo`).
+ */
+export const VISIBILITY_DOC = "_hidden";
+
+type RawDoc = { slug?: string; removed?: boolean; renamedTo?: string; drafts?: unknown };
+
+/** Splits published docs into real listings and the set of slugs the site must hide (built-in copies included). */
+export function splitVisible<T>(docs: T[]): { items: T[]; hidden: Set<string> } {
+  const hidden = new Set<string>();
+  const items: T[] = [];
+  for (const d of docs as unknown as RawDoc[]) {
+    if (d.slug === VISIBILITY_DOC) {
+      if (Array.isArray(d.drafts)) for (const s of d.drafts) if (typeof s === "string") hidden.add(s);
+      continue;
+    }
+    if (!d.slug || d.slug.startsWith("_")) continue;
+    if (d.removed || d.renamedTo) {
+      hidden.add(d.slug);
+      continue;
+    }
+    items.push(d as unknown as T);
+  }
+  return { items: items.filter((i) => !hidden.has((i as unknown as RawDoc).slug!)), hidden };
+}
+
+/**
  * Field-level corrections made in the site data (see `fieldsUpdatedAt`) win over an admin copy saved before them,
  * so a fix such as a corrected locality shows without re-saving in the admin. A later admin save wins again.
  */

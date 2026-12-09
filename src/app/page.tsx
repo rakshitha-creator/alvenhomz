@@ -12,8 +12,7 @@ import Faq, { type FaqItem } from "@/components/Faq";
 import { ContentBlock } from "@/components/InfoCards";
 import HeroVideo from "@/components/HeroVideo";
 import HeroSearch from "@/components/HeroSearch";
-import ListingCard from "@/components/ListingCard";
-import MobileSlider from "@/components/MobileSlider";
+import LiveFeatured from "@/components/live/LiveFeatured";
 import LeadForm from "@/components/LeadForm";
 import Reveal from "@/components/Reveal";
 import { SectionHeading, ViewAll } from "@/components/ui";
@@ -42,7 +41,6 @@ export const metadata = {
   title: { absolute: "Bengaluru Real Estate & Luxury Interiors | Alven Homz" },
 };
 
-const featured = <T extends { featured: boolean }>(list: T[], n = 3) => list.filter((x) => x.featured).slice(0, n);
 
 const WHY = [
   {
@@ -97,8 +95,9 @@ const NEXT_STEPS = [
 const SHOW_STORIES = false;
 
 export default async function HomePage() {
-  const newProjectsList = featured((await getProjects()).map(projectCard));
-  const resaleList = featured((await getResaleList()).map(resaleCard));
+  // All cards go to the page; the "Featured" rows pick from them live, so admin changes show without a redeploy.
+  const projectCards = (await getProjects()).map(projectCard);
+  const resaleCardList = (await getResaleList()).map(resaleCard);
 
   return (
     <>
@@ -168,13 +167,7 @@ export default async function HomePage() {
           description="Explore new residential projects in Bengaluru by neighbourhood, configuration and stage of construction. Compare the layout, cost and expected possession of each home, then look at the amenities planned for its phase and the journeys you'll make most often."
           action={<ViewAll href="/new-projects/" arrow>Explore New Projects</ViewAll>}
         />
-        <MobileSlider label="Featured new projects">
-          {newProjectsList.map((p, i) => (
-            <li key={p.slug} className="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto">
-              <ListingCard item={p} priority={i === 0} />
-            </li>
-          ))}
-        </MobileSlider>
+        <LiveFeatured kind="project" items={projectCards} label="Featured new projects" />
       </section>
 
       {/* Featured Resale */}
@@ -187,13 +180,7 @@ export default async function HomePage() {
             description="Explore owner-listed resale homes in Bengaluru, from ready-to-move residences to units still under construction. For a completed home, look closely at the light, condition and furnishing. For a construction-stage resale, ask about the handover timeline, outstanding payments and transfer process."
             action={<ViewAll href="/resale-properties/" arrow>Explore Resale Homes</ViewAll>}
           />
-          <MobileSlider label="Featured resale properties">
-            {resaleList.map((p) => (
-              <li key={p.slug} className="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto">
-                <ListingCard item={p} />
-              </li>
-            ))}
-          </MobileSlider>
+          <LiveFeatured kind="resale" items={resaleCardList} label="Featured resale properties" />
         </div>
       </section>
 

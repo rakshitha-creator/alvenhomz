@@ -32,12 +32,22 @@ export default function LiveDetail({ kind, initial, all }: { kind: Kind; initial
     let cancelled = false;
     (async () => {
       try {
-        const { getProjectBySlug, getRentalBySlug, getResaleBySlug } = await import("@/lib/firebase-data");
+        const { getDraftSlugs, getProjectBySlug, getRentalBySlug, getResaleBySlug } = await import("@/lib/firebase-data");
         const get = kind === "project" ? getProjectBySlug : kind === "resale" ? getResaleBySlug : getRentalBySlug;
-        const live = (await get(slug)) as Item | null;
+        const col = kind === "project" ? "projects" : kind === "resale" ? "resaleProperties" : "rentalProperties";
+        const [live, drafts] = await Promise.all([(get(slug) as Promise<Item | null>).catch(() => null), getDraftSlugs(col)]);
         if (cancelled) return;
+        // Saved as Draft in the admin: hide it, even on a page built before that.
+        if (drafts.includes(slug)) {
+          setItem(null);
+          return;
+        }
         if (live?.renamedTo) {
           window.location.replace(`/${SEGMENT[kind]}/${live.renamedTo}/`);
+          return;
+        }
+        if (live?.removed) {
+          setItem(null);
           return;
         }
         const merged = mergeLive(initial, live);
