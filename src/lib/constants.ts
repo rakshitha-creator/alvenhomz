@@ -20,7 +20,13 @@ export const FURNISHING: Record<string, string> = {
   furnished: "Furnished",
   "semi-furnished": "Semi-Furnished",
   unfurnished: "Unfurnished",
-  "not-confirmed": "Under construction",
+  "not-confirmed": "To be confirmed",
+};
+
+/** Resale possession, used for the card badge and the "Possession" filter. */
+export const POSSESSION: Record<string, string> = {
+  ready: "Ready to Move",
+  "under-construction": "Under Construction",
 };
 
 export const TENANT_PREFERENCE: Record<string, string> = {

@@ -36,6 +36,10 @@ export default function LiveDetail({ kind, initial, all }: { kind: Kind; initial
         const get = kind === "project" ? getProjectBySlug : kind === "resale" ? getResaleBySlug : getRentalBySlug;
         const live = (await get(slug)) as Item | null;
         if (cancelled) return;
+        if (live?.renamedTo) {
+          window.location.replace(`/${SEGMENT[kind]}/${live.renamedTo}/`);
+          return;
+        }
         const merged = mergeLive(initial, live);
         if (merged) setItem(merged);
         else if (!initial) setItem(null);

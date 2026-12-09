@@ -20,6 +20,10 @@ function EditInner() {
       return;
     }
     getAdminDoc<ResaleProperty>("resaleProperties", slug).then((doc) => {
+      if (doc?.renamedTo) {
+        window.location.replace(`/admin/resale/edit/?slug=${encodeURIComponent(doc.renamedTo)}`);
+        return;
+      }
       const start = adminStartingPoint(getResale(slug), doc);
       setFromSite(start.fromSite);
       setItem(start.item);

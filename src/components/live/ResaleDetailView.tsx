@@ -117,6 +117,7 @@ export default function ResaleDetailView({ p, all = resaleProperties }: { p: Res
                 items={[
                   { label: "Configuration", value: p.bhk ? bhkLabel(p.bhk) : PROPERTY_TYPES[p.propertyType] ?? p.propertyType, icon: <BedDouble className="h-3.5 w-3.5" /> },
                   ...(p.tower ? [{ label: "Tower", value: p.tower, icon: <Building className="h-3.5 w-3.5" /> }] : []),
+                  ...(p.series ? [{ label: "Series", value: p.series, icon: <Building className="h-3.5 w-3.5" /> }] : []),
                   ...(p.unitNo ? [{ label: "Unit no.", value: p.unitNo, icon: <Building className="h-3.5 w-3.5" /> }] : []),
                   { label: "Bathrooms", value: p.bathrooms || undefined, icon: <Bath className="h-3.5 w-3.5" /> },
                   { label: "Carpet area", value: formatArea(p.carpetArea), icon: <Ruler className="h-3.5 w-3.5" /> },

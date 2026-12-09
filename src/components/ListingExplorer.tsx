@@ -7,7 +7,7 @@ import ListingCard from "./ListingCard";
 import LocationInput from "./LocationInput";
 import type { ListingCardData } from "@/lib/data";
 import type { ListingKind } from "@/lib/types";
-import { FURNISHING, PROJECT_STATUS, PROPERTY_TYPES, TENANT_PREFERENCE } from "@/lib/constants";
+import { FURNISHING, POSSESSION, PROJECT_STATUS, PROPERTY_TYPES, TENANT_PREFERENCE } from "@/lib/constants";
 import { cn, formatINR } from "@/lib/utils";
 
 const PAGE_SIZE = 9;
@@ -171,12 +171,14 @@ export default function ListingExplorer({
     }
     return [...set].sort((a, b) => Number(a) - Number(b));
   }, [items]);
+  // Main options are always offered (so buyers can look for e.g. "Ready to Move" even when none are listed yet),
+  // plus any other value the listings use.
   const statusOptions = useMemo(
-    () => [...new Set(items.map((i) => i.status).filter(Boolean) as string[])],
-    [items],
+    () => [...new Set([...Object.keys(kind === "resale" ? POSSESSION : PROJECT_STATUS), ...(items.map((i) => i.status).filter(Boolean) as string[])])],
+    [items, kind],
   );
   const furnishingOptions = useMemo(
-    () => [...new Set(items.map((i) => i.furnishing).filter(Boolean) as string[])],
+    () => [...new Set(["furnished", "semi-furnished", "unfurnished", ...(items.map((i) => i.furnishing).filter(Boolean) as string[])])],
     [items],
   );
   const tenantOptions = useMemo(() => {
@@ -260,10 +262,10 @@ export default function ListingExplorer({
         </FilterGroup>
       )}
 
-      {kind === "project" && statusOptions.length > 0 && (
-        <FilterGroup title="Project status">
+      {kind !== "rental" && statusOptions.length > 0 && (
+        <FilterGroup title={kind === "resale" ? "Possession" : "Project status"}>
           <Chips
-            options={statusOptions.map((value) => ({ value, label: PROJECT_STATUS[value] ?? value }))}
+            options={statusOptions.map((value) => ({ value, label: (kind === "resale" ? POSSESSION[value] : PROJECT_STATUS[value]) ?? value }))}
             selected={filters.status}
             onToggle={(v) => toggle("status", v)}
           />

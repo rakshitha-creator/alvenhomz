@@ -20,6 +20,10 @@ function EditInner() {
       return;
     }
     getAdminDoc<RentalProperty>("rentalProperties", slug).then((doc) => {
+      if (doc?.renamedTo) {
+        window.location.replace(`/admin/rentals/edit/?slug=${encodeURIComponent(doc.renamedTo)}`);
+        return;
+      }
       const start = adminStartingPoint(getRental(slug), doc);
       setFromSite(start.fromSite);
       setItem(start.item);

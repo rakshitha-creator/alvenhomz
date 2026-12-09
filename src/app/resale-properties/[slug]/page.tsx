@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${bhk}Resale at ${community}${unitLabel(p.slug, p.floor)}`,
     description: `Explore this ${bhk}resale home at ${community} in ${p.locality}, Bengaluru. See area, furnishing and possession details, and enquire about a viewing.`,
     path: `/resale-properties/${p.slug}/`,
-    image: p.images[0],
+    image: p.images?.[0],
   });
 }
 

@@ -86,7 +86,7 @@ async function merged<T extends { slug: string; highlights?: string[] }>(collect
     return item;
   });
   const extra = live.filter((l) => !builtIn.some((b) => b.slug === l.slug));
-  return [...extra, ...out];
+  return [...extra, ...out].filter((x) => !(x as { renamedTo?: string }).renamedTo);
 }
 
 export const getProjects = () => merged<Project>("projects", projects);

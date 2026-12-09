@@ -72,6 +72,7 @@ const LISTING_CLEAR_KEYS = [
   "videoUrl",
   "videoStoragePath",
   "priceTo",
+  "series",
   "reraNumber",
   "towers",
   "coverImage",
@@ -248,6 +249,29 @@ export async function importSiteListings(
     if (apply) await updateDoc(doc(db, col, id), { published: false, updatedAt: serverTimestamp() });
   }
   return plan;
+}
+
+/** True when another listing already uses this slug (in the admin or in the website's built-in data). */
+export async function isSlugTaken(col: ListingCollection, slug: string, builtInSlugs: string[], ownSlug?: string) {
+  if (slug === ownSlug) return false;
+  if (builtInSlugs.includes(slug)) return true;
+  return (await getDoc(doc(getFirebaseDb(), col, slug))).exists();
+}
+
+/**
+ * After a listing was saved under its new slug: remove the old copy. A built-in (website data) listing can't be
+ * deleted, so its old slug keeps a published placeholder (`renamedTo`) that hides it and redirects visitors.
+ */
+export async function retireOldSlug(col: ListingCollection, oldSlug: string, newSlug: string, oldIsBuiltIn: boolean) {
+  const db = getFirebaseDb();
+  if (oldIsBuiltIn) {
+    await setDoc(doc(db, col, oldSlug), { slug: oldSlug, renamedTo: newSlug, published: true, updatedAt: new Date().toISOString() });
+  } else {
+    await deleteDoc(doc(db, col, oldSlug));
+  }
+  // Earlier placeholders that pointed at the old slug now point at the new one.
+  const older = await getDocs(query(collection(db, col), where("renamedTo", "==", oldSlug)));
+  await Promise.all(older.docs.map((d) => updateDoc(d.ref, { renamedTo: newSlug })));
 }
 
 export async function deleteListingDoc(col: ListingCollection | "blogs", slug: string) {

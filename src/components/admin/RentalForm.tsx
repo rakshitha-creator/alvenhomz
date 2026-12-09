@@ -4,7 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { RentalProperty } from "@/lib/types";
 import { deleteListingDoc, saveListingDoc } from "@/lib/firebase-data";
-import { csvToList, listToCsv, slugify } from "@/lib/slug";
+import { csvToList, listToCsv, slugify, slugTyping } from "@/lib/slug";
+import { rentalProperties } from "@/lib/data";
+import PriceField, { confirmNoPrice } from "./PriceField";
+import { checkSlug, finishSlugChange } from "./slug-check";
 import { AdminPageHeader, Field, FormCard, FormInput, FormSelect, FormTextarea } from "./form";
 import { ImageUploadField, VideoUploadField } from "./MediaFields";
 
@@ -41,7 +44,9 @@ const empty: RentalProperty = {
 export default function RentalForm({ initial }: { initial?: RentalProperty }) {
   const router = useRouter();
   const isEdit = !!initial?.slug;
+  const originalSlug = initial?.slug;
   const [form, setForm] = useState<RentalProperty>(initial ?? empty);
+  const [slugEdited, setSlugEdited] = useState(isEdit);
   const [amenitiesText, setAmenitiesText] = useState(listToCsv(initial?.amenities));
   const [furnishText, setFurnishText] = useState(listToCsv(initial?.furnishingDetails));
   const [tenantText, setTenantText] = useState(listToCsv(initial?.tenantPreference ?? ["family"]));
@@ -54,13 +59,15 @@ export default function RentalForm({ initial }: { initial?: RentalProperty }) {
     e.preventDefault();
     setError("");
     setMessage("");
-    const slug = isEdit ? form.slug : slugify(form.slug || form.title);
-    if (!slug || slug === "_") {
-      setError("Enter a valid slug.");
-      return;
-    }
+    if (!confirmNoPrice(form.rent)) return;
     setSaving(true);
     try {
+      const builtIn = rentalProperties.map((p) => p.slug);
+      const { slug, error: slugError, renamed } = await checkSlug("rentalProperties", form.slug, form.title, originalSlug, builtIn);
+      if (slugError) {
+        setError(slugError);
+        return;
+      }
       await saveListingDoc("rentalProperties", slug, {
         ...form,
         slug,
@@ -72,8 +79,10 @@ export default function RentalForm({ initial }: { initial?: RentalProperty }) {
         tenantPreference: csvToList(tenantText),
         published: form.published !== false,
       } as unknown as Record<string, unknown>);
+      if (renamed && originalSlug) await finishSlugChange("rentalProperties", originalSlug, slug, builtIn);
+      setForm((f) => ({ ...f, slug }));
       setMessage("Saved.");
-      if (!isEdit) router.replace(`/admin/rentals/edit/?slug=${encodeURIComponent(slug)}`);
+      if (!isEdit || renamed) router.replace(`/admin/rentals/edit/?slug=${encodeURIComponent(slug)}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Save failed");
     } finally {
@@ -104,9 +113,9 @@ export default function RentalForm({ initial }: { initial?: RentalProperty }) {
       <FormCard title="Basics">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Title">
-            <FormInput required value={form.title} onChange={(e) => { set("title", e.target.value); if (!isEdit && !form.slug) set("slug", slugify(e.target.value)); }} />
+            <FormInput required value={form.title} onChange={(e) => { set("title", e.target.value); if (!slugEdited) set("slug", slugify(e.target.value)); }} />
           </Field>
-          <Field label="Slug"><FormInput required value={form.slug} disabled={isEdit} onChange={(e) => set("slug", slugify(e.target.value))} /></Field>
+          <Field label="Slug" hint="Page address. Must be unique."><FormInput required value={form.slug} onChange={(e) => { setSlugEdited(true); set("slug", slugTyping(e.target.value)); }} /></Field>
           <Field label="Property type">
             <FormSelect value={form.propertyType} onChange={(e) => set("propertyType", e.target.value)}>
               <option value="apartment">Apartment</option>
@@ -116,7 +125,7 @@ export default function RentalForm({ initial }: { initial?: RentalProperty }) {
               <option value="commercial-shop">Shop</option>
             </FormSelect>
           </Field>
-          <Field label="Monthly rent (INR)"><FormInput type="number" required value={form.rent || ""} onChange={(e) => set("rent", Number(e.target.value) || 0)} /></Field>
+          <PriceField label="Monthly rent (INR)" short={false} value={form.rent || 0} onChange={(v) => set("rent", v)} />
           <Field label="Deposit"><FormInput type="number" value={form.deposit || ""} onChange={(e) => set("deposit", Number(e.target.value) || 0)} /></Field>
           <Field label="Maintenance"><FormInput type="number" value={form.maintenance || ""} onChange={(e) => set("maintenance", Number(e.target.value) || 0)} /></Field>
           <Field label="BHK"><FormInput type="number" value={form.bhk || ""} onChange={(e) => set("bhk", Number(e.target.value) || 0)} /></Field>

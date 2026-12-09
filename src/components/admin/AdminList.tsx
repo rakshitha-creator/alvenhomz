@@ -41,7 +41,7 @@ export default function AdminList({
         const inAdmin = new Set(items.map((i) => String(i.slug)));
         // Website listings not in the admin yet — open one and Save to add it (its photos and content are pre-filled).
         const siteOnly = (siteItems ?? []).filter((i) => !inAdmin.has(i.slug)).map((i) => ({ ...mapRow(i as unknown as Record<string, unknown>), siteOnly: true }));
-        setRows([...items.map(mapRow), ...siteOnly].sort((a, b) => a.title.localeCompare(b.title)));
+        setRows([...items.filter((i) => !i.renamedTo).map(mapRow), ...siteOnly].sort((a, b) => a.title.localeCompare(b.title)));
       })
       .catch((e) => {
         if (!cancelled) setError(e instanceof Error ? e.message : "Failed to load");

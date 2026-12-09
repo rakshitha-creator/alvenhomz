@@ -7,6 +7,11 @@ export function slugify(input: string) {
     .slice(0, 80);
 }
 
+/** For the slug input while typing: like slugify, but keeps a trailing dash so "my-" can become "my-flat". */
+export function slugTyping(input: string) {
+  return input.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 80);
+}
+
 export function csvToList(value: string) {
   return value
     .split(/[\n,]/)

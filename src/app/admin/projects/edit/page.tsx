@@ -20,6 +20,10 @@ function EditInner() {
       return;
     }
     getAdminDoc<Project>("projects", slug).then((doc) => {
+      if (doc?.renamedTo) {
+        window.location.replace(`/admin/projects/edit/?slug=${encodeURIComponent(doc.renamedTo)}`);
+        return;
+      }
       const start = adminStartingPoint(getProject(slug), doc);
       setFromSite(start.fromSite);
       setItem(start.item);

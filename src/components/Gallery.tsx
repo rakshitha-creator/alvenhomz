@@ -4,7 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { cn, img } from "@/lib/utils";
 
-export default function Gallery({ images, title }: { images: string[]; title: string }) {
+export default function Gallery({ images: given, title }: { images?: string[]; title: string }) {
+  // A listing saved before its photos were uploaded has no images: show the default photo rather than crashing.
+  const valid = (given ?? []).filter((s): s is string => typeof s === "string" && !!s.trim());
+  const images = valid.length ? valid : ["villa-night"];
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const count = images.length;
@@ -139,7 +142,8 @@ const ROOM_WORDS: [RegExp, string][] = [
 ];
 
 /** A short description of a photo from its file name, for alt text (e.g. "kitchen", "floor plan"). */
-function describe(src: string): string | undefined {
+function describe(src?: string): string | undefined {
+  if (!src) return undefined;
   const name = decodeURIComponent(src.split("?")[0].split("/").pop() ?? "");
   return ROOM_WORDS.find(([re]) => re.test(name))?.[1];
 }

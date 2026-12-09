@@ -34,8 +34,13 @@ export default function LiveListingExplorer({
     (async () => {
       const data = await import("@/lib/firebase-data");
       if (cancelled) return;
-      const apply = (live: ListingCardData[]) => setCards(mergeBySlug(items, live));
-      const pick = <T extends Project | ResaleProperty | RentalProperty>(l: T[], built: T[]) => merged(l, built);
+      let renamed = new Set<string>();
+      const apply = (live: ListingCardData[]) => setCards(mergeBySlug(items, live, renamed));
+      const pick = <T extends Project | ResaleProperty | RentalProperty>(l: T[], built: T[]) => {
+        // Slugs changed in the admin leave a placeholder at the old slug: hide the old card.
+        renamed = new Set(l.filter((x) => x.renamedTo).map((x) => x.slug));
+        return merged(l.filter((x) => !x.renamedTo), built);
+      };
       unsub =
         kind === "project"
           ? data.listenPublishedProjects((l: Project[]) => apply(pick(l, projects).map(projectCard)))
@@ -57,9 +62,9 @@ function merged<T extends Project | ResaleProperty | RentalProperty>(live: T[], 
   return live.map((x) => mergeLive(built.find((b) => b.slug === x.slug), x)).filter((x): x is T => !!x);
 }
 
-function mergeBySlug(base: ListingCardData[], live: ListingCardData[]) {
+function mergeBySlug(base: ListingCardData[], live: ListingCardData[], renamed: Set<string>) {
   const bySlug = new Map(live.map((c) => [c.slug, c]));
-  const merged = base.map((c) => bySlug.get(c.slug) ?? c);
+  const merged = base.filter((c) => !renamed.has(c.slug)).map((c) => bySlug.get(c.slug) ?? c);
   const extra = live.filter((c) => !base.some((b) => b.slug === c.slug));
   return [...extra, ...merged];
 }

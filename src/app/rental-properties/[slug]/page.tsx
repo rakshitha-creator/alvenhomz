@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${p.bhk ? `${bhkLabel(p.bhk)} ` : ""}${furnishing} Rental in ${p.locality}`,
     description: `View this ${p.bhk ? `${bhkLabel(p.bhk)} ` : ""}rental in ${p.locality}, Bengaluru. Check monthly rent, deposit, furnishing, parking and move-in availability before requesting a viewing.`,
     path: `/rental-properties/${p.slug}/`,
-    image: p.images[0],
+    image: p.images?.[0],
   });
 }
 

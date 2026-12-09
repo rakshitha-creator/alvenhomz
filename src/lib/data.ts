@@ -71,7 +71,7 @@ export function projectCard(p: Project): ListingCardData {
     subtitle: `by ${p.developer}`,
     city: p.city,
     locality: p.locality,
-    image: p.images[0],
+    image: p.images?.[0],
     price: p.priceFrom,
     priceLabel: formatINR(p.priceFrom),
     priceNote: p.priceFrom > 0 ? "onwards" : "",
@@ -87,16 +87,25 @@ export function projectCard(p: Project): ListingCardData {
   };
 }
 
+/** Furnishing as a short card tag: "Semi-Furnished", or "Furnishing TBC" when not confirmed yet. */
+function furnishingSpec(value?: string) {
+  if (!value) return "";
+  if (value === "not-confirmed") return "Furnishing TBC";
+  return FURNISHING[value] ?? value;
+}
+
 export function resaleCard(p: ResaleProperty): ListingCardData {
   return {
     kind: "resale",
     slug: p.slug,
     href: `${KIND_BASE.resale}/${p.slug}/`,
     title: p.title,
-    subtitle: [p.tower, p.unitNo && `Unit ${p.unitNo}`, p.possession && `Possession ${p.possession}`].filter(Boolean).join(" · ") || (PROPERTY_TYPES[p.propertyType] ?? p.propertyType),
+    subtitle: p.readyToMove ? "Ready to move in" : p.possession ? `Possession ${p.possession}` : "Under construction",
+    status: p.readyToMove ? "ready" : "under-construction",
+    statusLabel: p.readyToMove ? "Ready to Move" : "Under Construction",
     city: p.city,
     locality: p.locality,
-    image: p.images[0],
+    image: p.images?.[0],
     price: p.price,
     priceLabel: formatINR(p.price),
     priceNote: p.price > 0 ? `₹${Math.round(p.price / p.builtUpArea).toLocaleString("en-IN")}/sq.ft` : "",
@@ -104,7 +113,7 @@ export function resaleCard(p: ResaleProperty): ListingCardData {
     propertyType: p.propertyType,
     typeLabel: PROPERTY_TYPES[p.propertyType] ?? p.propertyType,
     furnishing: p.furnishing,
-    specs: [p.bhk ? bhkLabel(p.bhk) : PROPERTY_TYPES[p.propertyType], formatArea(p.builtUpArea), FURNISHING[p.furnishing] ?? p.furnishing],
+    specs: [p.bhk ? bhkLabel(p.bhk) : PROPERTY_TYPES[p.propertyType], formatArea(p.builtUpArea), furnishingSpec(p.furnishing)],
     date: p.postedOn,
     featured: !!p.featured,
     isSample: !!p.isSample,
@@ -120,7 +129,7 @@ export function rentalCard(p: RentalProperty): ListingCardData {
     subtitle: PROPERTY_TYPES[p.propertyType] ?? p.propertyType,
     city: p.city,
     locality: p.locality,
-    image: p.images[0],
+    image: p.images?.[0],
     price: p.rent,
     priceLabel: formatINR(p.rent, { short: false }),
     priceNote: "/ month",
@@ -129,7 +138,7 @@ export function rentalCard(p: RentalProperty): ListingCardData {
     typeLabel: PROPERTY_TYPES[p.propertyType] ?? p.propertyType,
     furnishing: p.furnishing,
     tenantPreference: p.tenantPreference,
-    specs: [p.bhk ? bhkLabel(p.bhk) : PROPERTY_TYPES[p.propertyType], formatArea(p.carpetArea), FURNISHING[p.furnishing]],
+    specs: [p.bhk ? bhkLabel(p.bhk) : PROPERTY_TYPES[p.propertyType], formatArea(p.carpetArea), furnishingSpec(p.furnishing)],
     date: p.postedOn,
     featured: !!p.featured,
     isSample: !!p.isSample,

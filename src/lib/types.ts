@@ -34,6 +34,8 @@ interface ListingBase {
   amenities: string[];
   description: string;
   featured?: boolean;
+  /** Set on a placeholder left at an old slug after the listing's slug was changed in the admin. */
+  renamedTo?: string;
   /** Sample/demo content — shows a notice until replaced with verified data. */
   isSample?: boolean;
   /** Photos are stand-ins, not of this property — shows a "Representative images" note. */
@@ -157,6 +159,8 @@ export interface ResaleProperty extends ListingBase {
   readyToMove: boolean;
   ownership: string;
   postedOn: string;
+  /** Optional series, e.g. "05 series". */
+  series?: string;
   /** Tower or block, e.g. "Tower B". */
   tower?: string;
   /** Flat / unit number, e.g. "2507". */

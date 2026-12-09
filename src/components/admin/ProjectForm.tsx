@@ -4,7 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Project, ProjectFaq, ProjectTestimonial } from "@/lib/types";
 import { saveListingDoc, deleteListingDoc } from "@/lib/firebase-data";
-import { csvToList, linesToList, listToCsv, listToLines, slugify } from "@/lib/slug";
+import { csvToList, linesToList, listToCsv, listToLines, slugify, slugTyping } from "@/lib/slug";
+import { projects } from "@/lib/data";
+import PriceField, { confirmNoPrice } from "./PriceField";
+import { checkSlug, finishSlugChange } from "./slug-check";
 import { cn, img } from "@/lib/utils";
 import { copyImageToStorage, isStorageUrl } from "@/lib/uploads";
 import { AdminPageHeader, Field, FormCard, FormInput, FormSelect, FormTextarea } from "./form";
@@ -133,6 +136,8 @@ function textToPlans(text: string): Project["floorPlans"] {
 export default function ProjectForm({ initial }: { initial?: Project }) {
   const router = useRouter();
   const isEdit = !!initial?.slug;
+  const originalSlug = initial?.slug;
+  const [slugEdited, setSlugEdited] = useState(isEdit);
   const [section, setSection] = useState<SectionId>("about");
   const [form, setForm] = useState<Project>({ ...empty, ...initial, contact: initial?.contact ?? {}, faqs: initial?.faqs ?? [], testimonials: initial?.testimonials ?? [] });
   const [configText, setConfigText] = useState(
@@ -172,13 +177,21 @@ export default function ProjectForm({ initial }: { initial?: Project }) {
     e.preventDefault();
     setError("");
     setMessage("");
-    const slug = isEdit ? form.slug : slugify(form.slug || form.name);
-    if (!slug || slug === "_") {
-      setError("Enter a valid slug (not “_”).");
+    if (!form.name.trim()) {
+      setSection("about");
+      setError("Enter the project name (About tab).");
       return;
     }
+    if (!confirmNoPrice(form.priceFrom)) return;
     setSaving(true);
     try {
+      const builtIn = projects.map((p) => p.slug);
+      const { slug, error: slugError, renamed } = await checkSlug("projects", form.slug, form.name, originalSlug, builtIn);
+      if (slugError) {
+        setSection("about");
+        setError(slugError);
+        return;
+      }
       const contact: NonNullable<Project["contact"]> = {};
       if (form.contact?.phone) contact.phone = form.contact.phone;
       if (form.contact?.whatsapp) contact.whatsapp = form.contact.whatsapp;
@@ -201,8 +214,10 @@ export default function ProjectForm({ initial }: { initial?: Project }) {
         contact,
         published: form.published !== false,
       } as unknown as Record<string, unknown>);
+      if (renamed && originalSlug) await finishSlugChange("projects", originalSlug, slug, builtIn);
+      setForm((f) => ({ ...f, slug }));
       setMessage("Saved successfully.");
-      if (!isEdit) router.replace(`/admin/projects/edit/?slug=${encodeURIComponent(slug)}`);
+      if (!isEdit || renamed) router.replace(`/admin/projects/edit/?slug=${encodeURIComponent(slug)}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Save failed");
     } finally {
@@ -276,12 +291,12 @@ export default function ProjectForm({ initial }: { initial?: Project }) {
                 value={form.name}
                 onChange={(e) => {
                   set("name", e.target.value);
-                  if (!isEdit && !form.slug) set("slug", slugify(e.target.value));
+                  if (!slugEdited) set("slug", slugify(e.target.value));
                 }}
               />
             </Field>
-            <Field label="Slug" hint="URL segment. Locked after create.">
-              <FormInput required value={form.slug} disabled={isEdit} onChange={(e) => set("slug", slugify(e.target.value))} />
+            <Field label="Slug" hint="Page address, e.g. abhee-serenity-springs. Must be unique — changing it redirects old links.">
+              <FormInput required value={form.slug} onChange={(e) => { setSlugEdited(true); set("slug", slugTyping(e.target.value)); }} />
             </Field>
             <Field label="Developer">
               <FormInput required value={form.developer} onChange={(e) => set("developer", e.target.value)} />
@@ -303,9 +318,7 @@ export default function ProjectForm({ initial }: { initial?: Project }) {
             <Field label="Possession">
               <FormInput value={form.possession} onChange={(e) => set("possession", e.target.value)} />
             </Field>
-            <Field label="Price from (INR)" hint="Enter 0 to show “Price on request”">
-              <FormInput type="number" min={0} required placeholder="0 = Price on request" value={form.priceFrom ?? ""} onChange={(e) => set("priceFrom", Math.max(0, Number(e.target.value) || 0))} />
-            </Field>
+            <PriceField label="Price from (INR)" value={form.priceFrom || 0} onChange={(v) => set("priceFrom", v)} />
             <Field label="Price to (optional)">
               <FormInput type="number" value={form.priceTo || ""} onChange={(e) => set("priceTo", e.target.value ? Number(e.target.value) : undefined)} />
             </Field>

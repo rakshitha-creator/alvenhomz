@@ -4,8 +4,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ResaleProperty } from "@/lib/types";
 import { deleteListingDoc, saveListingDoc } from "@/lib/firebase-data";
-import { csvToList, listToCsv, slugify } from "@/lib/slug";
+import { csvToList, listToCsv, slugify, slugTyping } from "@/lib/slug";
+import { resaleProperties } from "@/lib/data";
 import { AdminPageHeader, Field, FormCard, FormInput, FormSelect, FormTextarea } from "./form";
+import PriceField, { confirmNoPrice } from "./PriceField";
+import { checkSlug, finishSlugChange } from "./slug-check";
 import { ImageUploadField, VideoUploadField } from "./MediaFields";
 
 const empty: ResaleProperty = {
@@ -43,7 +46,9 @@ const empty: ResaleProperty = {
 export default function ResaleForm({ initial }: { initial?: ResaleProperty }) {
   const router = useRouter();
   const isEdit = !!initial?.slug;
+  const originalSlug = initial?.slug;
   const [form, setForm] = useState<ResaleProperty>(initial ?? empty);
+  const [slugEdited, setSlugEdited] = useState(isEdit);
   const [amenitiesText, setAmenitiesText] = useState(listToCsv(initial?.amenities));
   const [furnishText, setFurnishText] = useState(listToCsv(initial?.furnishingDetails));
   const [saving, setSaving] = useState(false);
@@ -55,13 +60,15 @@ export default function ResaleForm({ initial }: { initial?: ResaleProperty }) {
     e.preventDefault();
     setError("");
     setMessage("");
-    const slug = isEdit ? form.slug : slugify(form.slug || form.title);
-    if (!slug || slug === "_") {
-      setError("Enter a valid slug.");
-      return;
-    }
+    if (!confirmNoPrice(form.price)) return;
     setSaving(true);
     try {
+      const builtIn = resaleProperties.map((p) => p.slug);
+      const { slug, error: slugError, renamed } = await checkSlug("resaleProperties", form.slug, form.title, originalSlug, builtIn);
+      if (slugError) {
+        setError(slugError);
+        return;
+      }
       await saveListingDoc("resaleProperties", slug, {
         ...form,
         slug,
@@ -70,10 +77,13 @@ export default function ResaleForm({ initial }: { initial?: ResaleProperty }) {
         videoStoragePath: form.videoStoragePath || "",
         amenities: csvToList(amenitiesText),
         furnishingDetails: csvToList(furnishText),
+        series: form.series?.trim() || "",
         published: form.published !== false,
       } as unknown as Record<string, unknown>);
+      if (renamed && originalSlug) await finishSlugChange("resaleProperties", originalSlug, slug, builtIn);
+      setForm((f) => ({ ...f, slug }));
       setMessage("Saved.");
-      if (!isEdit) router.replace(`/admin/resale/edit/?slug=${encodeURIComponent(slug)}`);
+      if (!isEdit || renamed) router.replace(`/admin/resale/edit/?slug=${encodeURIComponent(slug)}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Save failed");
     } finally {
@@ -106,9 +116,9 @@ export default function ResaleForm({ initial }: { initial?: ResaleProperty }) {
       <FormCard title="Basics">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Title">
-            <FormInput required value={form.title} onChange={(e) => { set("title", e.target.value); if (!isEdit && !form.slug) set("slug", slugify(e.target.value)); }} />
+            <FormInput required value={form.title} onChange={(e) => { set("title", e.target.value); if (!slugEdited) set("slug", slugify(e.target.value)); }} />
           </Field>
-          <Field label="Slug"><FormInput required value={form.slug} disabled={isEdit} onChange={(e) => set("slug", slugify(e.target.value))} /></Field>
+          <Field label="Slug" hint="Page address, e.g. 2-bhk-celestial-city. Must be unique."><FormInput required value={form.slug} onChange={(e) => { setSlugEdited(true); set("slug", slugTyping(e.target.value)); }} /></Field>
           <Field label="Property type">
             <FormSelect value={form.propertyType} onChange={(e) => set("propertyType", e.target.value)}>
               <option value="apartment">Apartment</option>
@@ -118,7 +128,7 @@ export default function ResaleForm({ initial }: { initial?: ResaleProperty }) {
               <option value="plot">Plot</option>
             </FormSelect>
           </Field>
-          <Field label="Price (INR)" hint="Enter 0 to show “Price on request”"><FormInput type="number" min={0} required placeholder="0 = Price on request" value={form.price ?? ""} onChange={(e) => set("price", Math.max(0, Number(e.target.value) || 0))} /></Field>
+          <PriceField label="Price (INR)" value={form.price || 0} onChange={(v) => set("price", v)} />
           <Field label="BHK"><FormInput type="number" value={form.bhk || ""} onChange={(e) => set("bhk", Number(e.target.value) || 0)} /></Field>
           <Field label="Bathrooms"><FormInput type="number" value={form.bathrooms || ""} onChange={(e) => set("bathrooms", Number(e.target.value) || 0)} /></Field>
           <Field label="Carpet area"><FormInput type="number" value={form.carpetArea || ""} onChange={(e) => set("carpetArea", Number(e.target.value) || 0)} /></Field>
@@ -128,10 +138,12 @@ export default function ResaleForm({ initial }: { initial?: ResaleProperty }) {
               <option value="furnished">Furnished</option>
               <option value="semi-furnished">Semi-Furnished</option>
               <option value="unfurnished">Unfurnished</option>
+              <option value="not-confirmed">To be confirmed</option>
             </FormSelect>
           </Field>
           <Field label="Parking"><FormInput value={form.parking} onChange={(e) => set("parking", e.target.value)} /></Field>
           <Field label="Tower / block"><FormInput value={form.tower || ""} onChange={(e) => set("tower", e.target.value || undefined)} /></Field>
+          <Field label="Series (optional)"><FormInput placeholder="e.g. 05 series" value={form.series || ""} onChange={(e) => set("series", e.target.value || undefined)} /></Field>
           <Field label="Unit number"><FormInput value={form.unitNo || ""} onChange={(e) => set("unitNo", e.target.value || undefined)} /></Field>
           <Field label="Possession (e.g. July 2027)"><FormInput value={form.possession || ""} onChange={(e) => set("possession", e.target.value || undefined)} /></Field>
           <Field label="Floor"><FormInput value={form.floor} onChange={(e) => set("floor", e.target.value)} /></Field>
