@@ -30,7 +30,18 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  icons: { icon: "/favicon.svg", apple: "/images/alvenhomz-logo.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicons/alven-homz-favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicons/alven-homz-favicon-28x28.png", sizes: "28x28", type: "image/png" },
+      { url: "/favicons/alven-homz-favicon-36x36.png", sizes: "36x36", type: "image/png" },
+      { url: "/favicons/alven-homz-favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicons/alven-homz-favicon-96x96.png", sizes: "96x96", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/images/alvenhomz-logo.png",
+  },
   openGraph: {
     type: "website",
     siteName: site.name,

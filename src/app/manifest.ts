@@ -13,7 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#faf7f2",
     theme_color: "#2a1c13",
     icons: [
-      { src: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+      { src: "/favicons/alven-homz-favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { src: "/favicons/alven-homz-favicon-96x96.png", type: "image/png", sizes: "96x96" },
       { src: "/images/brand/logo-dark.png", type: "image/png", sizes: "386x491" },
     ],
   };
