@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import type { ResaleProperty } from "@/lib/types";
 import { deleteListingDoc, saveListingDoc } from "@/lib/firebase-data";
 import { csvToList, listToCsv, slugify } from "@/lib/slug";
-import { parsePriceInput, priceInputValue } from "@/lib/utils";
 import { AdminPageHeader, Field, FormCard, FormInput, FormSelect, FormTextarea } from "./form";
 import { ImageUploadField, VideoUploadField } from "./MediaFields";
 
@@ -69,7 +68,6 @@ export default function ResaleForm({ initial }: { initial?: ResaleProperty }) {
         images: form.images ?? [],
         videoUrl: form.videoUrl || "",
         videoStoragePath: form.videoStoragePath || "",
-        priceText: form.priceText || "",
         amenities: csvToList(amenitiesText),
         furnishingDetails: csvToList(furnishText),
         published: form.published !== false,
@@ -120,17 +118,7 @@ export default function ResaleForm({ initial }: { initial?: ResaleProperty }) {
               <option value="plot">Plot</option>
             </FormSelect>
           </Field>
-          <Field label="Price (INR or text)">
-            <FormInput
-              required
-              placeholder="e.g. 12500000 or Price on request"
-              value={priceInputValue(form.price, form.priceText)}
-              onChange={(e) => {
-                const { value, text } = parsePriceInput(e.target.value);
-                setForm((f) => ({ ...f, price: value, priceText: text }));
-              }}
-            />
-          </Field>
+          <Field label="Price (INR)" hint="Enter 0 to show “Price on request”"><FormInput type="number" min={0} required placeholder="0 = Price on request" value={form.price ?? ""} onChange={(e) => set("price", Math.max(0, Number(e.target.value) || 0))} /></Field>
           <Field label="BHK"><FormInput type="number" value={form.bhk || ""} onChange={(e) => set("bhk", Number(e.target.value) || 0)} /></Field>
           <Field label="Bathrooms"><FormInput type="number" value={form.bathrooms || ""} onChange={(e) => set("bathrooms", Number(e.target.value) || 0)} /></Field>
           <Field label="Carpet area"><FormInput type="number" value={form.carpetArea || ""} onChange={(e) => set("carpetArea", Number(e.target.value) || 0)} /></Field>

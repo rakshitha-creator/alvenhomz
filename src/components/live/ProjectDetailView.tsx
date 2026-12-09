@@ -16,7 +16,7 @@ import { projectCard, projects, similar } from "@/lib/data";
 import { PROJECT_STATUS, PROPERTY_TYPES } from "@/lib/constants";
 import { whatsappHref } from "@/lib/contact";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
-import { displayPrice, formatINR, formatPriceRange, img } from "@/lib/utils";
+import { formatINR, formatPriceRange, img } from "@/lib/utils";
 
 import type { Project } from "@/lib/types";
 import { repairSplitList } from "@/lib/live-merge";
@@ -28,7 +28,7 @@ export default function ProjectDetailView({ p, all = projects }: { p: Project; a
 
   const path = `/new-projects/${p.slug}/`;
   const location = `${p.locality}, ${p.city}`;
-  const priceRange = p.priceText ? p.priceText : p.priceTo && p.priceTo > p.priceFrom ? formatPriceRange(p.priceFrom, p.priceTo) : `${formatINR(p.priceFrom)} onwards`;
+  const priceRange = !(p.priceFrom > 0) ? "Price on request" : p.priceTo && p.priceTo > p.priceFrom ? formatPriceRange(p.priceFrom, p.priceTo) : `${formatINR(p.priceFrom)} onwards`;
   const listingRef = { title: `${p.name} by ${p.developer}`, location, price: `${priceRange}`, url: absoluteUrl(path) };
   const crumbs = [
     { name: "Home", path: "/" },
@@ -80,7 +80,7 @@ export default function ProjectDetailView({ p, all = projects }: { p: Project; a
     },
     {
       q: `How much does a home at ${p.name} cost?`,
-      a: `${p.priceText ? `Pricing: ${p.priceText}.` : p.priceFrom > 0 ? `Quotes start from ${formatINR(p.priceFrom)} for the entry configuration.` : "Pricing is available on request."} Ask for a current unit-specific cost sheet to see the quoted price, applicable charges and payment milestones.`,
+      a: `${p.priceFrom > 0 ? `Quotes start from ${formatINR(p.priceFrom)} for the entry configuration.` : "Pricing is available on request."} Ask for a current unit-specific cost sheet to see the quoted price, applicable charges and payment milestones.`,
     },
   ];
   const faqs = ownFaqs.length ? ownFaqs : generalFaqs;
@@ -106,7 +106,7 @@ export default function ProjectDetailView({ p, all = projects }: { p: Project; a
           url: absoluteUrl(path),
           image: p.images.map((i) => absoluteUrl(img(i))),
           datePosted: p.launchedOn,
-          offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: p.priceFrom, ...(p.priceTo ? { highPrice: p.priceTo } : {}) },
+          ...(p.priceFrom > 0 ? { offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: p.priceFrom, ...(p.priceTo ? { highPrice: p.priceTo } : {}) } } : {}),
           about: {
             "@type": p.propertyType === "plot" ? "Place" : "ApartmentComplex",
             name: p.name,
@@ -203,7 +203,7 @@ export default function ProjectDetailView({ p, all = projects }: { p: Project; a
                         <td className="px-5 py-4 font-semibold text-navy-900">{c.price
                           ? `${formatINR(c.price)}*`
                           : ci === 0 && p.priceFrom && !p.configurations.some((x) => x.price)
-                            ? (p.priceText ? p.priceText : `From ${formatINR(p.priceFrom)}*`) /* matches the "onwards" price in the header */
+                            ? `From ${formatINR(p.priceFrom)}*` /* matches the "onwards" price in the header */
                             : "Price on request"}</td>
                         <td className="px-5 py-4 text-right">
                           <a
@@ -304,7 +304,7 @@ export default function ProjectDetailView({ p, all = projects }: { p: Project; a
             summary={
               <div>
                 <p className="text-xs font-medium tracking-wide text-muted uppercase">Starting from</p>
-                <p className="mt-1 font-display text-3xl font-semibold text-navy-900">{displayPrice(p.priceFrom, p.priceText)}</p>
+                <p className="mt-1 font-display text-3xl font-semibold text-navy-900">{formatINR(p.priceFrom)}</p>
                 <p className="mt-1 text-base text-muted">{p.configurations.map((c) => c.label).join(" · ")}</p>
                 <div className="mt-4 grid">{brochureButton("btn-gold w-full")}</div>
               </div>

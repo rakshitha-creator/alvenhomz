@@ -16,7 +16,7 @@ import type {
   Testimonial,
 } from "./types";
 import { FURNISHING, KIND_BASE, PROJECT_STATUS, PROPERTY_TYPES } from "./constants";
-import { bhkLabel, displayPrice, formatArea, formatINR } from "./utils";
+import { bhkLabel, formatArea, formatINR } from "./utils";
 
 export const site = siteJson;
 export const projects = projectsJson as Project[];
@@ -73,8 +73,8 @@ export function projectCard(p: Project): ListingCardData {
     locality: p.locality,
     image: p.images[0],
     price: p.priceFrom,
-    priceLabel: displayPrice(p.priceFrom, p.priceText),
-    priceNote: p.priceText ? "" : "onwards",
+    priceLabel: formatINR(p.priceFrom),
+    priceNote: p.priceFrom > 0 ? "onwards" : "",
     bhks,
     propertyType: p.propertyType,
     typeLabel: PROPERTY_TYPES[p.propertyType],
@@ -98,8 +98,8 @@ export function resaleCard(p: ResaleProperty): ListingCardData {
     locality: p.locality,
     image: p.images[0],
     price: p.price,
-    priceLabel: displayPrice(p.price, p.priceText),
-    priceNote: !p.priceText && p.price > 0 && p.builtUpArea ? `₹${Math.round(p.price / p.builtUpArea).toLocaleString("en-IN")}/sq.ft` : "",
+    priceLabel: formatINR(p.price),
+    priceNote: p.price > 0 ? `₹${Math.round(p.price / p.builtUpArea).toLocaleString("en-IN")}/sq.ft` : "",
     bhks: p.bhk ? [p.bhk] : [],
     propertyType: p.propertyType,
     typeLabel: PROPERTY_TYPES[p.propertyType] ?? p.propertyType,

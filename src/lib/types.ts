@@ -81,8 +81,6 @@ export interface Project extends ListingBase {
   possession: string;
   reraNumber?: string;
   priceFrom: number;
-  /** Free-text price entered in the admin, e.g. "Price on request" or "₹1.2 Cr onwards". Shown instead of the number when set. */
-  priceText?: string;
   priceTo?: number;
   configurations: Configuration[];
   totalUnits: number;
@@ -144,8 +142,6 @@ export interface ResaleProperty extends ListingBase {
   title: string;
   propertyType: string;
   price: number;
-  /** Free-text price entered in the admin, e.g. "Price on request". Shown instead of the number when set. */
-  priceText?: string;
   bhk: number;
   bathrooms: number;
   balconies: number;

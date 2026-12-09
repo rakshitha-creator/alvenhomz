@@ -12,7 +12,7 @@ import { Badge, DetailHeader, DetailSection, EnquirySidebar, Facts, SectionNav, 
 import { resaleCard, resaleProperties, similar } from "@/lib/data";
 import { FURNISHING, PROPERTY_TYPES } from "@/lib/constants";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
-import { bhkLabel, displayPrice, formatArea, formatDate, formatINR, img, titleCase } from "@/lib/utils";
+import { bhkLabel, formatArea, formatDate, formatINR, img, titleCase } from "@/lib/utils";
 
 import type { ResaleProperty } from "@/lib/types";
 
@@ -22,8 +22,8 @@ export default function ResaleDetailView({ p, all = resaleProperties }: { p: Res
   const path = `/resale-properties/${p.slug}/`;
   const location = `${p.locality}, ${p.city}`;
   const pricePerSqft = p.price > 0 ? Math.round(p.price / p.builtUpArea) : 0;
-  const priceDisplay = displayPrice(p.price, p.priceText);
-  const priceNote = p.priceText ? undefined : p.price > 0 && p.builtUpArea ? `₹${pricePerSqft.toLocaleString("en-IN")} per sq.ft (built-up)` : "Contact us for the latest price";
+  const priceDisplay = formatINR(p.price);
+  const priceNote = p.price > 0 ? `₹${pricePerSqft.toLocaleString("en-IN")} per sq.ft (built-up)` : "Contact us for the latest price";
   const listingRef = { title: p.title, location, price: priceDisplay, url: absoluteUrl(path) };
   const crumbs = [
     { name: "Home", path: "/" },

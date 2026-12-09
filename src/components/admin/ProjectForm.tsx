@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Project, ProjectFaq, ProjectTestimonial } from "@/lib/types";
 import { saveListingDoc, deleteListingDoc } from "@/lib/firebase-data";
 import { csvToList, linesToList, listToCsv, listToLines, slugify } from "@/lib/slug";
-import { cn, img, parsePriceInput, priceInputValue } from "@/lib/utils";
+import { cn, img } from "@/lib/utils";
 import { copyImageToStorage, isStorageUrl } from "@/lib/uploads";
 import { AdminPageHeader, Field, FormCard, FormInput, FormSelect, FormTextarea } from "./form";
 import { BrochureField, ImageUploadField, VideoUploadField } from "./MediaFields";
@@ -191,7 +191,6 @@ export default function ProjectForm({ initial }: { initial?: Project }) {
         images: form.images ?? [],
         videoUrl: form.videoUrl || "",
         videoStoragePath: form.videoStoragePath || "",
-        priceText: form.priceText || "",
         configurations: parseConfigs(),
         amenities: csvToList(amenitiesText),
         highlights: linesToList(highlightsText),
@@ -304,16 +303,8 @@ export default function ProjectForm({ initial }: { initial?: Project }) {
             <Field label="Possession">
               <FormInput value={form.possession} onChange={(e) => set("possession", e.target.value)} />
             </Field>
-            <Field label="Price from (INR or text)">
-              <FormInput
-                required
-                placeholder="e.g. 12000000 or Price on request"
-                value={priceInputValue(form.priceFrom, form.priceText)}
-                onChange={(e) => {
-                  const { value, text } = parsePriceInput(e.target.value);
-                  setForm((f) => ({ ...f, priceFrom: value, priceText: text }));
-                }}
-              />
+            <Field label="Price from (INR)" hint="Enter 0 to show “Price on request”">
+              <FormInput type="number" min={0} required placeholder="0 = Price on request" value={form.priceFrom ?? ""} onChange={(e) => set("priceFrom", Math.max(0, Number(e.target.value) || 0))} />
             </Field>
             <Field label="Price to (optional)">
               <FormInput type="number" value={form.priceTo || ""} onChange={(e) => set("priceTo", e.target.value ? Number(e.target.value) : undefined)} />

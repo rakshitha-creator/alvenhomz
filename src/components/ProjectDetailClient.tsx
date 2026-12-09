@@ -79,7 +79,7 @@ export default function ProjectDetailClient() {
 
   const path = `/new-projects/${p.slug}/`;
   const location = `${p.locality}, ${p.city}`;
-  const priceRange = p.priceTo && p.priceTo > p.priceFrom ? formatPriceRange(p.priceFrom, p.priceTo) : `${formatINR(p.priceFrom)} onwards`;
+  const priceRange = !(p.priceFrom > 0) ? "Price on request" : p.priceTo && p.priceTo > p.priceFrom ? formatPriceRange(p.priceFrom, p.priceTo) : `${formatINR(p.priceFrom)} onwards`;
   const listingRef = { title: `${p.name} by ${p.developer}`, location, price: `${priceRange}`, url: absoluteUrl(path) };
   const crumbs = [
     { name: "Home", path: "/" },
