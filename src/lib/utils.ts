@@ -15,6 +15,34 @@ function trim(n: number) {
   return n.toFixed(2).replace(/\.?0+$/, "");
 }
 
+/**
+ * Admin price inputs accept numbers or text ("Price on request", "1,20,00,000 onwards").
+ * Returns the numeric value (used for sorting/filters) and the text to show, if any.
+ */
+export function parsePriceInput(raw: string): { value: number; text?: string } {
+  const trimmed = raw.trim();
+  if (!trimmed) return { value: 0 };
+  const plain = trimmed.replace(/[₹,\s]/g, "");
+  if (/^\d+(\.\d+)?$/.test(plain)) return { value: Number(plain) };
+  // Pick up a number in the text so sorting/filters still work, honouring Cr / Lakh units.
+  const m = trimmed.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(cr|crore|crores|l|lac|lacs|lakh|lakhs)?\b/i);
+  let value = m ? Number(m[1]) : 0;
+  const unit = m?.[2]?.toLowerCase();
+  if (unit?.startsWith("c")) value *= 1_00_00_000;
+  else if (unit) value *= 1_00_000;
+  return { value: Math.round(value), text: trimmed };
+}
+
+/** Value to show in an admin price input: the saved text if any, else the number. */
+export function priceInputValue(value?: number, text?: string) {
+  return text || (value ? String(value) : "");
+}
+
+/** Price to show on the site: admin-entered text wins over the formatted number. */
+export function displayPrice(value?: number | null, text?: string) {
+  return text?.trim() ? text.trim() : formatINR(value);
+}
+
 export function formatPriceRange(min?: number, max?: number) {
   if (!min && !max) return "Price on request";
   if (min && max && max > min) return `${formatINR(min)} – ${formatINR(max)}`;

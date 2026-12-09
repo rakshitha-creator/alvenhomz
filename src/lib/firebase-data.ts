@@ -72,6 +72,7 @@ const LISTING_CLEAR_KEYS = [
   "videoUrl",
   "videoStoragePath",
   "priceTo",
+  "priceText",
   "reraNumber",
   "towers",
   "coverImage",
