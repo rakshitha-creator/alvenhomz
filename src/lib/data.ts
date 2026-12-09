@@ -87,10 +87,9 @@ export function projectCard(p: Project): ListingCardData {
   };
 }
 
-/** Furnishing as a short card tag: "Semi-Furnished", or "Furnishing TBC" when not confirmed yet. */
+/** Furnishing as a short card tag, e.g. "Semi-Furnished" (none when it isn't confirmed yet). */
 function furnishingSpec(value?: string) {
-  if (!value) return "";
-  if (value === "not-confirmed") return "Furnishing TBC";
+  if (!value || value === "not-confirmed") return "";
   return FURNISHING[value] ?? value;
 }
 

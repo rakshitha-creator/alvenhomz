@@ -135,10 +135,12 @@ export default function ResaleForm({ initial }: { initial?: ResaleProperty }) {
           <Field label="Built-up area"><FormInput type="number" value={form.builtUpArea || ""} onChange={(e) => set("builtUpArea", Number(e.target.value) || 0)} /></Field>
           <Field label="Furnishing">
             <FormSelect value={form.furnishing} onChange={(e) => set("furnishing", e.target.value as ResaleProperty["furnishing"])}>
+              {!["furnished", "semi-furnished", "unfurnished"].includes(form.furnishing) && (
+                <option value={form.furnishing} disabled hidden>Select furnishing</option>
+              )}
               <option value="furnished">Furnished</option>
               <option value="semi-furnished">Semi-Furnished</option>
               <option value="unfurnished">Unfurnished</option>
-              <option value="not-confirmed">To be confirmed</option>
             </FormSelect>
           </Field>
           <Field label="Parking"><FormInput value={form.parking} onChange={(e) => set("parking", e.target.value)} /></Field>

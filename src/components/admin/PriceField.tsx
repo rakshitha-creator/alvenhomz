@@ -6,7 +6,7 @@ import { Field, FormInput } from "./form";
 
 /**
  * Price in figures and in words, kept in sync both ways. 0 (or blank) means the site shows "Price on request".
- * Typing "1.2 crore" or "one crore twenty lakh" in the words box fills in the figure.
+ * Typing "one crore twenty lakh" in the words box (words only) fills in the figure.
  */
 export default function PriceField({
   label,
@@ -32,7 +32,9 @@ export default function PriceField({
     }
   }, [value]);
 
-  const onWords = (text: string) => {
+  const onWords = (raw: string) => {
+    // Words only: digits and symbols are dropped as they're typed (figures go in the other box).
+    const text = raw.replace(/[^A-Za-z\s-]/g, "");
     typingWords.current = true;
     setWords(text);
     if (!text.trim()) {
@@ -62,7 +64,7 @@ export default function PriceField({
         </Field>
         <Field label={`${label} (in words)`}>
           <FormInput
-            placeholder="e.g. One Crore Twenty Lakh, or 1.2 crore"
+            placeholder="e.g. One Crore Twenty Lakh"
             value={words}
             onChange={(e) => onWords(e.target.value)}
             onBlur={() => {
@@ -73,7 +75,7 @@ export default function PriceField({
         </Field>
       </div>
       {unreadable ? (
-        <p className="text-xs text-red-700">Couldn’t read that amount. Try “1.2 crore”, “85 lakh” or “One Crore Twenty Lakh”.</p>
+        <p className="text-xs text-red-700">Couldn’t read that amount. Write it in words, e.g. “One Crore Twenty Lakh” or “Eighty Five Lakh”.</p>
       ) : value > 0 ? (
         <p className="text-xs text-muted">Shows on the website as <strong>{formatINR(value, { short })}</strong>.</p>
       ) : (

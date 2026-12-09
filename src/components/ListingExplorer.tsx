@@ -178,7 +178,7 @@ export default function ListingExplorer({
     [items, kind],
   );
   const furnishingOptions = useMemo(
-    () => [...new Set(["furnished", "semi-furnished", "unfurnished", ...(items.map((i) => i.furnishing).filter(Boolean) as string[])])],
+    () => [...new Set(["furnished", "semi-furnished", "unfurnished", ...(items.map((i) => i.furnishing).filter((f) => f && f !== "not-confirmed") as string[])])],
     [items],
   );
   const tenantOptions = useMemo(() => {
